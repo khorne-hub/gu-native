@@ -1130,7 +1130,7 @@ static void frame_once(void *cpu) {
         }
         if (ImGui::Begin("forge", &keep)) {
             if (ImGui::CollapsingHeader("About Forge")) {
-                ImGui::Text("Version: %s", "1.5.1");
+                ImGui::Text("Version: %s", "2.0.0");
                 ImGui::SeparatorText("Developers");
                 ImGui::BulletText("Fexty");
                 ImGui::BulletText("jeffi2287");

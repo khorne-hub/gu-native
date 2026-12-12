@@ -35,10 +35,10 @@
 #include "overlay.h"
 #include "touch.h"
 
-#define FORGE_MAJOR 1
-#define FORGE_MINOR 5
-#define FORGE_PATCH 1
-#define FORGE_VERSION_STRING "1.5.1"
+#define FORGE_MAJOR 2
+#define FORGE_MINOR 0
+#define FORGE_PATCH 0
+#define FORGE_VERSION_STRING "2.0.0"
 
 // Main module offsets (from its text) Forge uses, MHGU 1.4.0
 #define OFF_APP_RUN     0xB8692Cu  // sApp::run
@@ -817,6 +817,21 @@ void forge_format(char *out, size_t n, const char *fmt, Cpu *c, int reg, uint32_
 
 // forge_log(level, format, ...): below the log level nothing is written. Forge's line is the level's tag ("[INFO] "; none
 // for a level that is not one of the four, which is never below the level) and the text cut to its 520-byte buffer.
+
+HLE_FUNC("forge_proc_getHandle", f_proc_getHandle) {
+    RET(0xFFFF8001u); // pseudo-handle for current process
+}
+
+HLE_FUNC("forge_proc_getProgramId", f_proc_getProgramId) {
+    RET64(0x0100770008DD8000ULL); // MHGU Title ID
+}
+
+HLE_FUNC("forge_singleton_init", f_singleton_init) {
+}
+
+HLE_FUNC("forge_singleton_resolve", f_singleton_resolve) {
+}
+
 HLE_FUNC("forge_log", f_log) {
     int level = (int)ARG(0);
     if (level < log_level) return;
