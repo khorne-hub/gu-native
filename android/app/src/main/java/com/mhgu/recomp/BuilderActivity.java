@@ -133,19 +133,19 @@ public class BuilderActivity extends Activity {
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(pad * 2, Look.dp(this, 8), pad * 2, Look.dp(this, 6));
-        TextView title = Look.text(this, es ? "CREAR EL CÓDIGO DEL JUEGO" : "BUILD THE GAME CODE", 20, Look.GOLD, true);
+        TextView title = Look.text(this, es ? "CREAR EL CÓDIGO DEL JUEGO" : MenuZh.text("BUILD THE GAME CODE"), 20, Look.GOLD, true);
         title.setGravity(Gravity.CENTER);
         page.addView(title);
         TextView intro = Look.text(this, es
                 ? "El código del juego se crea una vez, en este teléfono, desde tu propia copia. No se envía nada a ningún lado."
-                : "The game's code is made once, on this phone, from your own copy. Nothing is sent anywhere.", 14, Look.CREAM, false);
+                : MenuZh.text("The game's code is made once, on this phone, from your own copy. Nothing is sent anywhere."), 14, Look.CREAM, false);
         intro.setGravity(Gravity.CENTER);
         intro.setPadding(0, Look.dp(this, 2), 0, Look.dp(this, 8));
         page.addView(intro);
 
         LinearLayout columns = new LinearLayout(this);
         columns.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout left = panel(es ? "QUÉ USA" : "WHAT IT USES");
+        LinearLayout left = panel(es ? "QUÉ USA" : MenuZh.text("WHAT IT USES"));
         summary = Look.text(this, "", 13, Look.CREAM, false);
         summary.setLineSpacing(Look.dp(this, 2), 1);
         left.addView(summary);
@@ -154,16 +154,16 @@ public class BuilderActivity extends Activity {
         free.setOnClickListener(v -> {
             if (BuilderService.job.active()) return;
             long size = BuilderTools.used(this);
-            Look.notice(this, es ? "BORRAR LAS HERRAMIENTAS" : "DELETE THE TOOLS", es
+            Look.notice(this, es ? "BORRAR LAS HERRAMIENTAS" : MenuZh.text("DELETE THE TOOLS"), es
                             ? "Se borran las herramientas y lo que haya quedado de una creación (" + mb(size) + "). La librería que "
                               + "ya creaste queda en tu carpeta. Si vuelves a crearla, se descargan otra vez."
-                            : "The tools and anything left from a build are deleted (" + mb(size) + "). The library you already "
-                              + "made stays in your folder. If you build it again, they are downloaded again.",
-                    new Look.Choice(es ? "Borrar" : "Delete", true, () -> {
+                            : MenuZh.text("The tools and anything left from a build are deleted (") + mb(size) + MenuZh.text("). The library you already ")
+                              + MenuZh.text("made stays in your folder. If you build it again, they are downloaded again."),
+                    new Look.Choice(es ? "Borrar" : MenuZh.text("Delete"), true, () -> {
                         BuilderTools.deleteTree(BuilderTools.root(this));
                         show();
                     }),
-                    new Look.Choice(es ? "Cancelar" : "Cancel", false, null));
+                    new Look.Choice(es ? "Cancelar" : MenuZh.text("Cancel"), false, null));
         });
         LinearLayout.LayoutParams fb = Look.fit(this, free, LinearLayout.LayoutParams.WRAP_CONTENT, 0, 38);
         fb.setMargins(0, Look.dp(this, 6), 0, 0);
@@ -228,12 +228,12 @@ public class BuilderActivity extends Activity {
         close = Look.button(this, "", false);
         close.setOnClickListener(v -> leave());
         // (Start over, 1.0.1: a build half done forgotten, from the beginning next time; the tools kept unless chosen)
-        again = Look.button(this, es ? "Empezar de cero" : "Start over", false);
+        again = Look.button(this, es ? "Empezar de cero" : MenuZh.text("Start over"), false);
         again.setOnClickListener(v -> startOver());
         row.addView(again, new LinearLayout.LayoutParams(size));
         row.addView(close, new LinearLayout.LayoutParams(size));
         // (paused for the battery's heat or charge: the player may go on, one compiler, BuilderService.ACTION_ANYWAY)
-        anyway = Look.button(this, es ? "Seguir igual" : "Go on anyway", false);
+        anyway = Look.button(this, es ? "Seguir igual" : MenuZh.text("Go on anyway"), false);
         anyway.setOnClickListener(v -> startService(new Intent(this, BuilderService.class).setAction(BuilderService.ACTION_ANYWAY)));
         row.addView(anyway, new LinearLayout.LayoutParams(size));
         anyway.setVisibility(View.GONE);
@@ -279,17 +279,17 @@ public class BuilderActivity extends Activity {
         boolean active = j.active();
         // what it uses
         SpannableStringBuilder s = new SpannableStringBuilder();
-        line(s, es ? "Carpeta: " : "Folder: ", folder == null ? (es ? "ninguna elegida" : "none chosen") : folder.getAbsolutePath(), folder != null);
-        line(s, "exefs/main: ", main == null ? (es ? "no está" : "missing") : version ? (es ? "versión 1.4.0" : "version 1.4.0")
-                : (es ? "no es de la versión 1.4.0" : "not version 1.4.0"), main != null && version);
-        line(s, "romfs: ", romfs == null ? (es ? "no está" : "missing") : (es ? "está" : "found"), romfs != null);
-        line(s, es ? "Crea: " : "Makes: ", BuilderService.LIBRARY + es(" (+ .id), en la carpeta", " (+ .id), in the folder"), true);
+        line(s, es ? "Carpeta: " : MenuZh.text("Folder: "), folder == null ? (es ? "ninguna elegida" : MenuZh.text("none chosen")) : folder.getAbsolutePath(), folder != null);
+        line(s, "exefs/main: ", main == null ? (es ? "no está" : MenuZh.text("missing")) : version ? (es ? "versión 1.4.0" : MenuZh.text("version 1.4.0"))
+                : (es ? "no es de la versión 1.4.0" : MenuZh.text("not version 1.4.0")), main != null && version);
+        line(s, "romfs: ", romfs == null ? (es ? "no está" : MenuZh.text("missing")) : (es ? "está" : MenuZh.text("found")), romfs != null);
+        line(s, es ? "Crea: " : MenuZh.text("Makes: "), BuilderService.LIBRARY + es(" (+ .id), en la carpeta", MenuZh.text(" (+ .id), in the folder")), true);
         summary.setText(s);
 
         // the stages (once a build ran: before, the panel says what one needs)
         String interruptedRun = BuilderService.interrupted(this);
         boolean showStages = !j.status.equals("idle") || interruptedRun != null;
-        rightTitle.setText(showStages ? (es ? "CÓMO VA" : "HOW IT GOES") : (es ? "QUÉ HACE FALTA" : "WHAT IT NEEDS"));
+        rightTitle.setText(showStages ? (es ? "CÓMO VA" : MenuZh.text("HOW IT GOES")) : (es ? "QUÉ HACE FALTA" : MenuZh.text("WHAT IT NEEDS")));
         stagesBox.setVisibility(showStages ? View.VISIBLE : View.GONE);
         stagesBox.removeAllViews();
         int at = Arrays.asList(BuilderService.STAGES).indexOf(j.stage);
@@ -304,7 +304,7 @@ public class BuilderActivity extends Activity {
             else if (i == at && j.status.equals("failed")) { mark = "✗"; color = Look.ALERT; }
             else { mark = "·"; color = Look.CREAM; }
             TextView t = Look.text(this, mark + "  " + BuilderText.stage(name, es)
-                    + (name.equals("tools") && BuilderTools.toDownload(this) == 0 && (!ran || i < at) ? (es ? " (ya están)" : " (already here)") : ""),
+                    + (name.equals("tools") && BuilderTools.toDownload(this) == 0 && (!ran || i < at) ? (es ? " (ya están)" : MenuZh.text(" (already here)")) : ""),
                     13, color, i == at && active);
             t.setPadding(0, Look.dp(this, 3), 0, 0);
             stagesBox.addView(t);
@@ -315,35 +315,35 @@ public class BuilderActivity extends Activity {
         String interrupted = BuilderService.interrupted(this);
         if (active) {
             detail.setTextColor(Look.CREAM);
-            detail.setText((es ? "Tiempo: " : "Time: ") + BuilderText.minutes(elapsed, es) + eta(j)
+            detail.setText((es ? "Tiempo: " : MenuZh.text("Time: ")) + BuilderText.minutes(elapsed, es) + eta(j)
                     + (es ? "\nSigue aunque apagues la pantalla o uses otra app. Deja el teléfono cargando."
-                          : "\nIt goes on with the screen off or in another app. Keep the phone charging."));
+                          : MenuZh.text("\nIt goes on with the screen off or in another app. Keep the phone charging.")));
         } else if (j.status.equals("failed")) {
             detail.setTextColor(Look.ALERT);
-            detail.setText(BuilderText.failure(j.errorStage, j.errorText, es) + "\n\n" + (es ? "Detalle: " : "Details: ") + j.errorText);
+            detail.setText(BuilderText.failure(j.errorStage, j.errorText, es) + "\n\n" + (es ? "Detalle: " : MenuZh.text("Details: ")) + j.errorText);
         } else if (j.status.equals("done")) {
             detail.setTextColor(Look.CREAM);
-            detail.setText((es ? "Listo en " : "Done in ") + BuilderText.minutes(elapsed, es) + ". " + (es
+            detail.setText((es ? "Listo en " : MenuZh.text("Done in ")) + BuilderText.minutes(elapsed, es) + ". " + (es
                     ? "El código del juego quedó en tu carpeta, junto a exefs y romfs."
-                    : "The game code is in your folder, beside exefs and romfs."));
+                    : MenuZh.text("The game code is in your folder, beside exefs and romfs.")));
         } else {
             long dl = BuilderTools.toDownload(this), need = needed(), free = free();
             StringBuilder t = new StringBuilder();
             if (interrupted != null) t.append(es ? "La última creación se interrumpió: sigue desde donde quedó.\n\n"
-                                                 : "The last build was interrupted: it goes on from where it stopped.\n\n");
+                                                 : MenuZh.text("The last build was interrupted: it goes on from where it stopped.\n\n"));
             t.append(dl > 0 ? (es ? "• La primera vez descarga las herramientas, unos " + mb(dl) + ": Python (python.org) y Zig (PyPI), "
                                     + "software libre. Nunca descarga nada del juego.\n"
-                                  : "• The first time it downloads the tools, about " + mb(dl) + ": Python (python.org) and Zig (PyPI), "
-                                    + "free software. It never downloads anything of the game.\n")
-                            : (es ? "• Las herramientas ya están en el teléfono.\n" : "• The tools are already on the phone.\n"));
+                                  : MenuZh.text("• The first time it downloads the tools, about ") + mb(dl) + MenuZh.text(": Python (python.org) and Zig (PyPI), ")
+                                    + MenuZh.text("free software. It never downloads anything of the game.\n"))
+                            : (es ? "• Las herramientas ya están en el teléfono.\n" : MenuZh.text("• The tools are already on the phone.\n")));
             t.append(es ? "• Espacio: hacen falta " + mb(need) + " libres mientras se crea (hay " + mb(free) + "). Al terminar se "
                           + "borra lo temporal y quedan las herramientas (" + mb(BuilderTools.INSTALLED_SIZE) + ").\n"
-                        : "• Space: it needs " + mb(need) + " free while it builds (there are " + mb(free) + "). When it ends the "
-                          + "temporary files go and the tools stay (" + mb(BuilderTools.INSTALLED_SIZE) + ").\n");
+                        : MenuZh.text("• Space: it needs ") + mb(need) + MenuZh.text(" free while it builds (there are ") + mb(free) + MenuZh.text("). When it ends the ")
+                          + MenuZh.text("temporary files go and the tools stay (") + mb(BuilderTools.INSTALLED_SIZE) + ").\n");
             t.append(es ? "• Tiempo: de 10 minutos a unas 2 horas según el teléfono. Sigue con la "
                           + "pantalla apagada y, si se corta, sigue desde donde quedó.\n"
-                        : "• Time: 10 minutes to about 2 hours depending on the phone. It goes on with the "
-                          + "screen off and, if it is cut, it goes on from where it stopped.\n");
+                        : MenuZh.text("• Time: 10 minutes to about 2 hours depending on the phone. It goes on with the ")
+                          + MenuZh.text("screen off and, if it is cut, it goes on from where it stopped.\n"));
             t.append(es ? "• El teléfono se calienta: déjalo cargando, sin funda si puedes. Caliente, va más despacio; con la "
                           + "batería muy caliente se pausa unos minutos y sigue sola."
                         : "• The phone gets warm: keep it charging, out of its case if you can. Warm, it goes slower; with the "
@@ -358,28 +358,28 @@ public class BuilderActivity extends Activity {
         bar.setVisibility(ran ? View.VISIBLE : View.INVISIBLE);
         status.setTextColor(j.status.equals("failed") ? Look.ALERT : Look.GOLD);
         status.setText(active ? BuilderText.status(j, es) + (percent >= 0 ? "  (" + percent + " %)" : "")
-                : j.status.equals("failed") ? (es ? "Se detuvo en: " : "Stopped at: ") + BuilderText.stage(j.stage, es)
-                : j.status.equals("cancelled") ? (es ? "Cancelada. Puedes seguir cuando quieras." : "Cancelled. You can go on whenever you like.")
-                : j.status.equals("done") ? (es ? "El código del juego está listo." : "The game code is ready.")
+                : j.status.equals("failed") ? (es ? "Se detuvo en: " : MenuZh.text("Stopped at: ")) + BuilderText.stage(j.stage, es)
+                : j.status.equals("cancelled") ? (es ? "Cancelada. Puedes seguir cuando quieras." : MenuZh.text("Cancelled. You can go on whenever you like."))
+                : j.status.equals("done") ? (es ? "El código del juego está listo." : MenuZh.text("The game code is ready."))
                 : missing());
 
         boolean ready = folder != null && main != null && version && romfs != null;
         if (active) {
-            go.setText(es ? "Cancelar" : "Cancel");
+            go.setText(es ? "Cancelar" : MenuZh.text("Cancel"));
             go.setEnabled(true);
         } else if (j.status.equals("done")) {
-            go.setText(fromGame ? (es ? "Reiniciar el juego" : "Restart the game") : (es ? "Jugar" : "Play"));
+            go.setText(fromGame ? (es ? "Reiniciar el juego" : MenuZh.text("Restart the game")) : (es ? "Jugar" : MenuZh.text("Play")));
             go.setEnabled(true);
         } else {
             go.setText(j.status.equals("failed") || j.status.equals("cancelled") || interrupted != null
-                    ? (es ? "Seguir" : "Go on") : (es ? "Crear" : "Build"));
+                    ? (es ? "Seguir" : MenuZh.text("Go on")) : (es ? "Crear" : MenuZh.text("Build")));
             go.setEnabled(ready);
         }
-        close.setText(active ? (es ? "Ocultar" : "Hide") : (es ? "Volver" : "Back"));
+        close.setText(active ? (es ? "Ocultar" : MenuZh.text("Hide")) : (es ? "Volver" : MenuZh.text("Back")));
         anyway.setVisibility(active && j.status.startsWith("paused") && !j.anyway ? View.VISIBLE : View.GONE);
         again.setVisibility(BuilderService.halfDone(this) ? View.VISIBLE : View.GONE);
         long used = active ? 0 : BuilderTools.used(this);
-        free.setText((es ? "Borrar las herramientas (" : "Delete the tools (") + mb(used) + ")");
+        free.setText((es ? "Borrar las herramientas (" : MenuZh.text("Delete the tools (")) + mb(used) + ")");
         final int limit = HeatLimit.level(this);  // (v11; 1.2: No limit, its label red)
         heat.setText((es ? "Límite de calor: " : "Heat limit: ") + heatName(limit, es));
         if (heatInk == null) heatInk = heat.getTextColors();
@@ -400,8 +400,8 @@ public class BuilderActivity extends Activity {
 
     /** (1.2) A heat limit's name, on its button and in its notices */
     private static String heatName(int limit, boolean es) {
-        return limit == HeatLimit.HIGH ? (es ? "Alto (ventilador)" : "High (fan)")
-                : limit == HeatLimit.NONE ? (es ? "Sin límite" : "No limit") : "Normal";
+        return limit == HeatLimit.HIGH ? (es ? "Alto (ventilador)" : MenuZh.text("High (fan)"))
+                : limit == HeatLimit.NONE ? (es ? "Sin límite" : MenuZh.text("No limit")) : MenuZh.text("Normal");
     }
 
     /**
@@ -427,7 +427,7 @@ public class BuilderActivity extends Activity {
                 }),
                 new Look.Choice(heatName(HeatLimit.HIGH, es), now == HeatLimit.HIGH, this::askHigh),
                 new Look.Choice(heatName(HeatLimit.NONE, es), now == HeatLimit.NONE, this::askNone),
-                new Look.Choice(es ? "Cancelar" : "Cancel", false, null));
+                new Look.Choice(es ? "Cancelar" : MenuZh.text("Cancel"), false, null));
     }
 
     /** (v11) High only after its notice, for a device with a fan */
@@ -448,7 +448,7 @@ public class BuilderActivity extends Activity {
                     HeatLimit.set(this, HeatLimit.HIGH);
                     show();
                 }),
-                new Look.Choice(es ? "Cancelar" : "Cancel", false, null));
+                new Look.Choice(es ? "Cancelar" : MenuZh.text("Cancel"), false, null));
     }
 
     /** (1.2) No limit only after its warning, in red, and the player's yes */
@@ -472,7 +472,7 @@ public class BuilderActivity extends Activity {
                     HeatLimit.set(this, HeatLimit.NONE);
                     show();
                 }),
-                new Look.Choice(es ? "Cancelar" : "Cancel", false, null));
+                new Look.Choice(es ? "Cancelar" : MenuZh.text("Cancel"), false, null));
     }
 
     private String es(String spanish, String english) { return es ? spanish : english; }
@@ -481,15 +481,15 @@ public class BuilderActivity extends Activity {
         if (!j.stage.equals("compile") || j.done < 3 || j.total <= j.done) return "";
         long spent = System.currentTimeMillis() - j.stageStarted;
         long left = spent * (j.total - j.done) / j.done;
-        return (es ? " · quedan unos " : " · about ") + BuilderText.minutes(left, es) + (es ? "" : " left");
+        return (es ? " · quedan unos " : MenuZh.text(" · about ")) + BuilderText.minutes(left, es) + (es ? "" : MenuZh.text(" left"));
     }
 
     private String missing() {
-        if (folder == null) return es ? "Primero elige la carpeta del juego." : "Choose the game's folder first.";
+        if (folder == null) return es ? "Primero elige la carpeta del juego." : MenuZh.text("Choose the game's folder first.");
         if (main == null || romfs == null)
-            return es ? "En la carpeta faltan exefs o romfs." : "exefs or romfs is missing from the folder.";
-        if (!version) return es ? "Este exefs no es de la versión 1.4.0." : "This exefs is not version 1.4.0.";
-        return es ? "Toca Crear para empezar." : "Tap Build to start.";
+            return es ? "En la carpeta faltan exefs o romfs." : MenuZh.text("exefs or romfs is missing from the folder.");
+        if (!version) return es ? "Este exefs no es de la versión 1.4.0." : MenuZh.text("This exefs is not version 1.4.0.");
+        return es ? "Toca Crear para empezar." : MenuZh.text("Tap Build to start.");
     }
 
     private void line(SpannableStringBuilder s, String label, String value, boolean ok) {
@@ -504,12 +504,12 @@ public class BuilderActivity extends Activity {
     private void press() {
         BuilderService.Job j = BuilderService.job;
         if (j.active()) {
-            Look.notice(this, es ? "¿CANCELAR?" : "CANCEL?", es
+            Look.notice(this, es ? "¿CANCELAR?" : MenuZh.text("CANCEL?"), es
                             ? "Lo ya hecho se guarda: la próxima vez sigue desde donde quedó."
-                            : "What is done is kept: the next time it goes on from where it stopped.",
-                    new Look.Choice(es ? "Cancelar la creación" : "Cancel the build", true,
+                            : MenuZh.text("What is done is kept: the next time it goes on from where it stopped."),
+                    new Look.Choice(es ? "Cancelar la creación" : MenuZh.text("Cancel the build"), true,
                             () -> startService(new Intent(this, BuilderService.class).setAction(BuilderService.ACTION_CANCEL))),  // (running: no foreground start needed)
-                    new Look.Choice(es ? "Seguir creando" : "Keep building", false, null));
+                    new Look.Choice(es ? "Seguir creando" : MenuZh.text("Keep building"), false, null));
             return;
         }
         if (j.status.equals("done")) {
@@ -529,10 +529,10 @@ public class BuilderActivity extends Activity {
         }
         long need = needed(), free = free();
         if (free < need) {
-            Look.notice(this, es ? "FALTA ESPACIO" : "NOT ENOUGH SPACE", es
+            Look.notice(this, es ? "FALTA ESPACIO" : MenuZh.text("NOT ENOUGH SPACE"), es
                             ? "Hacen falta " + mb(need) + " libres en el teléfono y hay " + mb(free) + ". Libera espacio y vuelve a intentarlo."
-                            : "It needs " + mb(need) + " free on the phone and there are " + mb(free) + ". Free some space and try again.",
-                    new Look.Choice(es ? "Entendido" : "OK", true, null));
+                            : MenuZh.text("It needs ") + mb(need) + MenuZh.text(" free on the phone and there are ") + mb(free) + MenuZh.text(". Free some space and try again."),
+                    new Look.Choice(es ? "Entendido" : MenuZh.text("OK"), true, null));
             return;
         }
         Intent run = new Intent(this, BuilderService.class).putExtra(BuilderService.EXTRA_GAME, folder.getAbsolutePath());
@@ -545,23 +545,23 @@ public class BuilderActivity extends Activity {
         if (BuilderService.job.active()) return;
         File work = BuilderService.work(this);
         long size = work.exists() ? BuilderTools.sizeOf(work) : 0;
-        Look.notice(this, es ? "¿EMPEZAR DE CERO?" : "START OVER?", es
+        Look.notice(this, es ? "¿EMPEZAR DE CERO?" : MenuZh.text("START OVER?"), es
                         ? "Se borra lo que esta creación lleva hecho (" + mb(size) + "), y la próxima empieza desde el principio. Tu "
                           + "carpeta del juego, sus archivos y el código del juego que ya hayas creado quedan como están. Las "
                           + "herramientas descargadas también quedan, salvo que elijas borrarlas (una creación posterior las vuelve a "
                           + "descargar)."
-                        : "What this build has done so far is deleted (" + mb(size) + "), and the next one starts from the beginning. "
-                          + "Your game folder, its files and any game code already made stay as they are. The downloaded tools stay "
-                          + "too, unless you choose to delete them (a later build downloads them again).",
-                new Look.Choice(es ? "Empezar de cero" : "Start over", true, () -> {
+                        : MenuZh.text("What this build has done so far is deleted (") + mb(size) + MenuZh.text("), and the next one starts from the beginning. ")
+                          + MenuZh.text("Your game folder, its files and any game code already made stay as they are. The downloaded tools stay ")
+                          + MenuZh.text("too, unless you choose to delete them (a later build downloads them again)."),
+                new Look.Choice(es ? "Empezar de cero" : MenuZh.text("Start over"), true, () -> {
                     BuilderService.startOver(this, false);
                     show();
                 }),
-                new Look.Choice(es ? "Empezar de cero y borrar las herramientas" : "Start over and delete the tools", false, () -> {
+                new Look.Choice(es ? "Empezar de cero y borrar las herramientas" : MenuZh.text("Start over and delete the tools"), false, () -> {
                     BuilderService.startOver(this, true);
                     show();
                 }),
-                new Look.Choice(es ? "Cancelar" : "Cancel", false, null));
+                new Look.Choice(es ? "Cancelar" : MenuZh.text("Cancel"), false, null));
     }
 
     private void leave() {
@@ -592,7 +592,7 @@ public class BuilderActivity extends Activity {
                         } catch (RuntimeException ignored) {
                         }
                     }),
-                    new Look.Choice(es ? "Cerrar" : "Close", false, null));
+                    new Look.Choice(es ? "Cerrar" : MenuZh.text("Close"), false, null));
             return;
         }
         Look.notice(this, es ? "CARPETA VISIBLE" : "VISIBLE FOLDER", (es
@@ -614,7 +614,7 @@ public class BuilderActivity extends Activity {
                             dir -> {
                                 if (!PublicFolder.choose(this, dir))
                                     Look.notice(this, es ? "NO SE PUEDE USAR" : "IT CAN'T BE USED", es ? "No se puede escribir en esa carpeta." : "That folder can't be written.",
-                                            new Look.Choice(es ? "Cerrar" : "Close", true, null));
+                                            new Look.Choice(es ? "Cerrar" : MenuZh.text("Close"), true, null));
                                 show();
                             }, null, true);
                 }),
@@ -623,6 +623,6 @@ public class BuilderActivity extends Activity {
                     PublicFolder.choose(this, null);
                     show();
                 }),
-                new Look.Choice(es ? "Cerrar" : "Close", false, null));
+                new Look.Choice(es ? "Cerrar" : MenuZh.text("Close"), false, null));
     }
 }

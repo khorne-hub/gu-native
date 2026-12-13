@@ -527,13 +527,27 @@ void overlay_init(const char *font_path, float font_size, int menu_key) {
     ImFont *font = font_path ? io.Fonts->AddFontFromFileTTF(font_path, g_font_size, &cfg) : nullptr;
     if (!font) io.Fonts->AddFontDefaultVector(&cfg);
 #ifdef __ANDROID__
+    auto merge_chinese = [&]() {
+        size_t size = 0;
+        if (void *data = SDL_LoadFile("fonts/menu-zh.ttf", &size)) {
+            void *owned = IM_ALLOC(size);
+            memcpy(owned, data, size);
+            SDL_free(data);
+            ImFontConfig merge;
+            merge.MergeMode = true;
+            io.Fonts->AddFontFromMemoryTTF(owned, (int)size, g_font_size, &merge);
+        }
+    };
+    merge_chinese();
+#endif
+#ifdef __ANDROID__
     // (the titles' serif, as the game's own and the MH4U port's: the second font, settings_panel.cpp title_font; a phone
     // without one has the main font there)
     const char *serif = nullptr;
     for (const char *p : {"/system/fonts/NotoSerif-Bold.ttf", "/system/fonts/NotoSerif-Regular.ttf"})
         if (!serif && access(p, R_OK) == 0) serif = p;
     if (serif && io.Fonts->AddFontFromFileTTF(serif, g_font_size, &cfg))
-        LOG("[forge] titles in %s\n", serif);
+        { merge_chinese(); LOG("[forge] titles in %s\n", serif); }
 #endif
 #ifdef _WIN32
     // (ImGui's own font has Latin-1 only: what it lacks - the thank-you's em dash, a licence's quotes, a chat line in another
@@ -750,9 +764,9 @@ static bool shader_plate(uint64_t now, std::string &title, std::string &text, fl
         }
         char line[160];
         snprintf(line, sizeof line, lang == 1 ? "%d de %d (%d %%): los modelos y efectos pueden aparecer tarde hasta que terminen"
-                                              : "%d of %d (%d%%): models and effects may show late until they are done",
+                                              : settings_text(lang, "%d of %d (%d%%): models and effects may show late until they are done"),
                  done, total, total ? done * 100 / total : 0);
-        title = lang == 1 ? "Armando shaders" : "Building shaders", text = line;
+        title = lang == 1 ? "Armando shaders" : settings_text(lang, "Building shaders"), text = line;
         alpha = std::clamp((now - shown) / 3e8f, 0.f, 1.f);
         return true;
     }
@@ -765,8 +779,8 @@ static bool shader_plate(uint64_t now, std::string &title, std::string &text, fl
         finished = true;
         return false;
     }
-    title = lang == 1 ? "Shaders armados" : "Shaders built";
-    text = lang == 1 ? "Todo listo." : "All done.";
+    title = lang == 1 ? "Shaders armados" : settings_text(lang, "Shaders built");
+    text = lang == 1 ? "Todo listo." : settings_text(lang, "All done.");
     alpha = std::clamp((SHADER_DONE_NS - (now - done_at)) / 5e8f, 0.f, 1.f);
     return true;
 }

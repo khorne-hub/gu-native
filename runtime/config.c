@@ -1332,7 +1332,7 @@ const ConfigSetting g_settings[] = {
     ON_OFF("Application", "PauseInBackground", pause_background, false),
     ON_OFF("Application", "PauseInMenu", pause_menu, false),
     ON_OFF("Application", "ConfirmExit", confirm_exit, false),
-    {"Application", "Language", SET_CHOICE, F(language), 0, 0, 0, "English|en,Spanish|es", NULL, false, ERR_LANGUAGE},
+    {"Application", "Language", SET_CHOICE, F(language), 0, 0, 0, "English|en,Spanish|es,Chinese|zh|zh-CN", NULL, false, ERR_LANGUAGE},
     {"Application", "ButtonIcons", SET_CHOICE, F(button_icons), 0, 0, 0, "Xbox,Switch,PlayStation", NULL, false, ERR_ICONS},
     {"Application", "Theme", SET_CHOICE, F(menu_theme), 0, 0, 0, "Gold,Blue,Hunter", NULL, false, ERR_MISC},
     {"Application", "MenuScale", SET_INT, F(menu_scale), 0, 50, 200, NULL, NULL, false, ERR_SCALE},
@@ -1896,15 +1896,19 @@ void config_load(void) {
         int nloc = 0;
         SDL_Locale **loc = SDL_GetPreferredLocales(&nloc);
         bool spanish = loc && nloc > 0 && loc[0]->language && !SDL_strncasecmp(loc[0]->language, "es", 2);
+        bool chinese = false;
+#ifdef __ANDROID__
+        chinese = loc && nloc > 0 && loc[0]->language && !SDL_strncasecmp(loc[0]->language, "zh", 2);
+#endif
         SDL_free(loc);
-        if (spanish) lang = strstr(ini, "Language = English\n");
+        if (spanish || chinese) lang = strstr(ini, "Language = English\n");
         if (o && lang) {
             fwrite(ini, 1, (size_t)(lang - ini), o);
-            fputs("Language = Spanish\n", o);
+            fputs(chinese ? "Language = Chinese\n" : "Language = Spanish\n", o);
             fputs(lang + strlen("Language = English\n"), o);
             fclose(o);
-            g_config.language = 1;
-            LOG("[config] wrote the default settings to %s (the menu in Spanish, as the system)\n", path);
+            g_config.language = chinese ? 2 : 1;
+            LOG("[config] wrote the default settings to %s (the menu follows the system language)\n", path);
         } else if (o) {
             fputs(ini, o);
             fclose(o);

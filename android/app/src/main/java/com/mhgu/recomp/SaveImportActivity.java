@@ -151,18 +151,18 @@ public class SaveImportActivity extends Activity {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(pad * 2, dp(8), pad * 2, dp(6));
 
-        TextView title = text(es ? "IMPORTAR PARTIDA" : "IMPORT A SAVE", 20, GOLD, true);
+        TextView title = text(es ? "IMPORTAR PARTIDA" : MenuZh.text("IMPORT A SAVE"), 20, GOLD, true);
         title.setGravity(Gravity.CENTER);
         page.addView(title);
         TextView intro = text(es ? "Trae tu partida desde un emulador o desde otro dispositivo."
-                                 : "Bring your save from an emulator or another device.", 14, CREAM, false);
+                                 : MenuZh.text("Bring your save from an emulator or another device."), 14, CREAM, false);
         intro.setGravity(Gravity.CENTER);
         intro.setPadding(0, dp(2), 0, dp(8));
         page.addView(intro);
 
         LinearLayout columns = new LinearLayout(this);
         columns.setOrientation(LinearLayout.HORIZONTAL);
-        columns.addView(column(es ? "QUÉ ARCHIVO ELEGIR" : "WHICH FILE TO CHOOSE", es
+        columns.addView(column(es ? "QUÉ ARCHIVO ELEGIR" : MenuZh.text("WHICH FILE TO CHOOSE"), es
                 ? "Es el archivo system, de unos 5 MB.\n"
                   + "• Ryujinx: clic derecho en el juego, Open User Save Directory.\n"
                   + "• yuzu: clic derecho en el juego, Open Save Data Location.\n"
@@ -172,7 +172,7 @@ public class SaveImportActivity extends Activity {
                   + "• yuzu: right-click the game, Open Save Data Location.\n"
                   + "Copy it here, for example to Downloads.", true),
                 new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        columns.addView(column(es ? "QUÉ VA A PASAR" : "WHAT WILL HAPPEN", es
+        columns.addView(column(es ? "QUÉ VA A PASAR" : MenuZh.text("WHAT WILL HAPPEN"), es
                 ? "• Se reemplazan todos los personajes de este dispositivo.\n"
                   + "• Tu partida actual queda guardada en una copia, en MHGURecomp/save_backups.\n"
                   + (SaveFolder.chosen(this) != null ? "• Va a tu carpeta de partidas: tus otros dispositivos también la reciben cuando se sincronicen.\n" : "")
@@ -180,7 +180,7 @@ public class SaveImportActivity extends Activity {
                 : "• All the characters on this device are replaced.\n"
                   + "• Your current save is kept in a copy, in MHGURecomp/save_backups.\n"
                   + (SaveFolder.chosen(this) != null ? "• It goes into your save folder: your other devices get it too once they sync.\n" : "")
-                  + "• The game restarts: save first if you have progress to keep.", false),
+                  + MenuZh.text("• The game restarts: save first if you have progress to keep."), false),
                 new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         page.addView(columns);
 
@@ -199,12 +199,12 @@ public class SaveImportActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER);
         row.setPadding(0, 0, 0, dp(10));
-        main = button(es ? "Elegir archivo" : "Choose file", true);
+        main = button(es ? "Elegir archivo" : MenuZh.text("Choose file"), true);
         main.setOnClickListener(v -> { if (ready) confirm(); else openPicker(); });
         LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(46));
         size.setMargins(dp(8), 0, dp(8), 0);
         row.addView(main, size);
-        leave = button(es ? "Cancelar" : "Cancel", false);
+        leave = button(es ? "Cancelar" : MenuZh.text("Cancel"), false);
         leave.setOnClickListener(v -> finish());
         LinearLayout.LayoutParams size2 = new LinearLayout.LayoutParams(dp(120), dp(46));
         size2.setMargins(dp(8), 0, dp(8), 0);
@@ -232,7 +232,7 @@ public class SaveImportActivity extends Activity {
         try {
             startActivityForResult(intent, PICK);
         } catch (ActivityNotFoundException e) {
-            say(es ? "Este dispositivo no tiene selector de archivos." : "This device has no file picker.", true);
+            say(es ? "Este dispositivo no tiene selector de archivos." : MenuZh.text("This device has no file picker."), true);
         }
     }
 
@@ -248,7 +248,7 @@ public class SaveImportActivity extends Activity {
         ready = false;
         main.setEnabled(false);
         leave.setEnabled(false);
-        say(es ? "Revisando la partida..." : "Checking the save...", false);
+        say(es ? "Revisando la partida..." : MenuZh.text("Checking the save..."), false);
         new Thread(() -> {
             String wrong = problem(uri);
             runOnUiThread(() -> {
@@ -257,13 +257,13 @@ public class SaveImportActivity extends Activity {
                 if (wrong != null) {
                     tmpFile().delete();
                     say(wrong, true);
-                    main.setText(es ? "Elegir archivo" : "Choose file");
+                    main.setText(es ? "Elegir archivo" : MenuZh.text("Choose file"));
                     return;
                 }
                 ready = true;
                 say(es ? "Partida correcta. Al continuar reemplaza la de este dispositivo."
-                       : "The save is good. Going on replaces the one on this device.", false);
-                main.setText(es ? "Importar y reiniciar" : "Import and restart");
+                       : MenuZh.text("The save is good. Going on replaces the one on this device."), false);
+                main.setText(es ? "Importar y reiniciar" : MenuZh.text("Import and restart"));
                 main.requestFocus();
             });
         }).start();
@@ -271,7 +271,7 @@ public class SaveImportActivity extends Activity {
 
     private String problem(Uri uri) {
         File dir = importDir(this);
-        if (!dir.isDirectory() && !dir.mkdirs()) return es ? "No se pudo preparar la carpeta de la app." : "The app's folder could not be prepared.";
+        if (!dir.isDirectory() && !dir.mkdirs()) return es ? "No se pudo preparar la carpeta de la app." : MenuZh.text("The app's folder could not be prepared.");
         byte[] head = new byte[MARK_AT + MARK.length];
         long total = 0;
         try (InputStream in = getContentResolver().openInputStream(uri); FileOutputStream out = new FileOutputStream(tmpFile())) {
@@ -287,11 +287,11 @@ public class SaveImportActivity extends Activity {
         } catch (IOException | SecurityException e) {
             Log.e(TAG, "save import: " + e);
             return es ? "No se pudo leer ese archivo. Cópialo a la memoria del dispositivo y vuelve a intentarlo."
-                      : "That file could not be read. Copy it to the device's storage and try again.";
+                      : MenuZh.text("That file could not be read. Copy it to the device's storage and try again.");
         }
         if (total != SIZE || !Arrays.equals(Arrays.copyOfRange(head, MARK_AT, MARK_AT + MARK.length), MARK))
             return es ? "Ese archivo no es una partida de este juego. Elige el archivo llamado system."
-                      : "That file is not a save of this game. Choose the file named system.";
+                      : MenuZh.text("That file is not a save of this game. Choose the file named system.");
         return null;
     }
 
@@ -299,13 +299,13 @@ public class SaveImportActivity extends Activity {
         File pending = new File(importDir(this), "system");
         pending.delete();
         if (!tmpFile().renameTo(pending)) {
-            say(es ? "No se pudo preparar la partida. No se cambió nada." : "The save could not be prepared. Nothing was changed.", true);
+            say(es ? "No se pudo preparar la partida. No se cambió nada." : MenuZh.text("The save could not be prepared. Nothing was changed."), true);
             return;
         }
         committed = true;
         main.setEnabled(false);
         leave.setEnabled(false);
-        say(es ? "Reiniciando..." : "Restarting...", false);
+        say(es ? "Reiniciando..." : MenuZh.text("Restarting..."), false);
         Intent intent = new Intent(this, PhoenixActivity.class);  // (waits for this process, then opens the app again)
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         intent.putExtra(PhoenixActivity.EXTRA_PID, Process.myPid());

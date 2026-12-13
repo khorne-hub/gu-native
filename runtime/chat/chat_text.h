@@ -9,7 +9,8 @@ namespace chat {
 
 void set_spanish(bool on);  // the menu's language
 bool spanish();
-inline const char *t(const char *en, const char *es) { return spanish() ? es : en; }
+void set_language(int language);
+const char *t(const char *en, const char *es);
 
 std::string explain(const std::string &coded);  // a reason from say(), add_friend()...: a sentence ("" stays "")
 std::string line_text(const Line &l);           // a line's text as shown (the chat's own lines, a share in words)

@@ -87,7 +87,7 @@ public class SaveExportActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(24), dp(14), dp(24), dp(16));
         box.setBackground(plate(WINE));
-        TextView title = text(es ? "EXPORTAR PARTIDA" : "EXPORT YOUR SAVE", 20, GOLD, true);
+        TextView title = text(es ? "EXPORTAR PARTIDA" : MenuZh.text("EXPORT YOUR SAVE"), 20, GOLD, true);
         title.setGravity(Gravity.CENTER);
         box.addView(title);
         TextView body = text(es
@@ -111,12 +111,12 @@ public class SaveExportActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER);
         row.setPadding(0, dp(12), 0, 0);
-        main = button(es ? "Elegir carpeta" : "Choose a folder", true);
+        main = button(es ? "Elegir carpeta" : MenuZh.text("Choose a folder"), true);
         main.setOnClickListener(v -> startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PICK));
         LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(190), dp(46));
         size.setMargins(dp(8), 0, dp(8), 0);
         row.addView(main, size);
-        Button close = button(es ? "Cerrar" : "Close", false);
+        Button close = button(es ? "Cerrar" : MenuZh.text("Close"), false);
         close.setOnClickListener(v -> finish());
         row.addView(close, new LinearLayout.LayoutParams(size));
         box.addView(row);
@@ -134,7 +134,7 @@ public class SaveExportActivity extends Activity {
 
         if (!new File(saves(), FILES[0]).isFile()) {
             main.setEnabled(false);
-            say(es ? "Todavía no hay ninguna partida guardada." : "There is no saved game yet.", true);
+            say(es ? "Todavía no hay ninguna partida guardada." : MenuZh.text("There is no saved game yet."), true);
         }
     }
 
@@ -149,7 +149,7 @@ public class SaveExportActivity extends Activity {
         if (request != PICK || result != RESULT_OK || data == null || data.getData() == null) return;
         Uri tree = data.getData();
         main.setEnabled(false);
-        say(es ? "Copiando…" : "Copying…", false);
+        say(es ? "Copiando…" : MenuZh.text("Copying…"), false);
         new Thread(() -> {
             String folder = null, error = null;
             try {
@@ -161,8 +161,8 @@ public class SaveExportActivity extends Activity {
             final String done = folder, why = error;
             runOnUiThread(() -> {
                 main.setEnabled(true);
-                if (done != null) say((es ? "Listo: carpeta " : "Done: folder ") + done, false);
-                else say((es ? "No se pudo copiar: " : "Could not copy it: ") + why, true);
+                if (done != null) say((es ? "Listo: carpeta " : MenuZh.text("Done: folder ")) + done, false);
+                else say((es ? "No se pudo copiar: " : MenuZh.text("Could not copy it: ")) + why, true);
             });
         }).start();
     }
@@ -173,7 +173,7 @@ public class SaveExportActivity extends Activity {
         Uri parent = DocumentsContract.buildDocumentUriUsingTree(tree, DocumentsContract.getTreeDocumentId(tree));
         String name = "MHGU_save_" + new SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(new Date());
         Uri dir = DocumentsContract.createDocument(cr, parent, DocumentsContract.Document.MIME_TYPE_DIR, name);
-        if (dir == null) throw new IOException(es ? "esa carpeta no admite archivos nuevos" : "that folder takes no new files");
+        if (dir == null) throw new IOException(es ? "esa carpeta no admite archivos nuevos" : MenuZh.text("that folder takes no new files"));
         for (String file : FILES) {
             File from = new File(saves(), file);
             if (!from.isFile()) continue;

@@ -48,6 +48,7 @@
 #include "padmap.h"
 #include "rt.h"
 #include "settings_panel.h"
+#include "settings_zh.h"
 #include "textinput.h"
 #include "touch.h"
 #include "weapon_tree.h"
@@ -1624,16 +1625,16 @@ static void input_report(void) {
             char who[96] = "";
             if (q1 && q2) snprintf(who, sizeof who, "%.*s", (int)(q2 - q1 - 1), q1 + 1);
             bool es = config_language() == 1;
-            char text[480];
+            char text[1024];
             snprintf(text, sizeof text,
-                     es ? "%s manda teclas de teclado: está en su modo teclado y el juego lee solo algunos de sus botones. Pásalo "
+                     config_language() == 2 ? settings_zh("%s sends a keyboard's keys: it is in its keyboard mode, and the game reads only some of its buttons. Switch it to its controller (Android) mode, often a button held with another (see its manual), or bind its keys under the gear, Controls, Keyboard and mouse, Keybinds.") : es ? "%s manda teclas de teclado: está en su modo teclado y el juego lee solo algunos de sus botones. Pásalo "
                           "a su modo mando (Android), en muchos un botón mantenido junto con otro (mira su manual), o asigna sus "
                           "teclas en el engranaje, Controles, Teclado y ratón, Asignación de teclas."
                         : "%s sends a keyboard's keys: it is in its keyboard mode, and the game reads only some of its buttons. "
                           "Switch it to its controller (Android) mode, often a button held with another (see its manual), or "
                           "bind its keys under the gear, Controls, Keyboard and mouse, Keybinds.",
-                     who[0] ? who : es ? "Tu mando" : "Your controller");
-            overlay_notice(es ? "Mando en modo teclado" : "Controller in keyboard mode", text);
+                     who[0] ? who : config_language() == 2 ? settings_zh("Your controller") : es ? "Tu mando" : "Your controller");
+            overlay_notice(config_language() == 2 ? settings_zh("Controller in keyboard mode") : es ? "Mando en modo teclado" : "Controller in keyboard mode", text);
         }
         p += n + (nl != NULL);
     }

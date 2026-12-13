@@ -11,11 +11,11 @@ final class BuilderText {
 
     static String stage(String s, boolean es) {
         switch (s) {
-            case "tools": return es ? "Descargar las herramientas" : "Download the tools";
-            case "extract": return es ? "Leer tus archivos del juego" : "Read your game files";
-            case "recompile": return es ? "Traducir el código del juego" : "Translate the game's code";
-            case "compile": return es ? "Compilar" : "Compile";
-            case "install": return es ? "Instalar el código del juego" : "Install the game code";
+            case "tools": return es ? "Descargar las herramientas" : MenuZh.text("Download the tools");
+            case "extract": return es ? "Leer tus archivos del juego" : MenuZh.text("Read your game files");
+            case "recompile": return es ? "Traducir el código del juego" : MenuZh.text("Translate the game's code");
+            case "compile": return es ? "Compilar" : MenuZh.text("Compile");
+            case "install": return es ? "Instalar el código del juego" : MenuZh.text("Install the game code");
             default: return s;
         }
     }
@@ -34,18 +34,18 @@ final class BuilderText {
     static String status(BuilderService.Job j, boolean es) {
         if (j.status.equals("paused-hot")) {  // (with the battery's temperature, where the phone gives it: what was read)
             String battery = Float.isNaN(j.batteryC) ? ""
-                    : String.format(Locale.ROOT, es ? " (a %.0f °C)" : " (at %.0f °C)", j.batteryC);
+                    : String.format(Locale.ROOT, es ? " (a %.0f °C)" : MenuZh.text(" (at %.0f °C)"), j.batteryC);
             return es ? "En pausa: la batería está muy caliente" + battery + ". Sigue sola en unos minutos."
-                      : "Paused: the battery is too hot" + battery + ". It goes on by itself in a few minutes.";
+                      : MenuZh.text("Paused: the battery is too hot") + battery + MenuZh.text(". It goes on by itself in a few minutes.");
         }
         if (j.status.equals("warm"))
-            return (es ? "Más despacio: el teléfono está caliente. " : "Slower: the phone is warm. ") + now(j, es);
+            return (es ? "Más despacio: el teléfono está caliente. " : MenuZh.text("Slower: the phone is warm. ")) + now(j, es);
         if (j.status.equals("hot"))
-            return (es ? "Más despacio: el teléfono está muy caliente. " : "Slower: the phone is hot. ") + now(j, es);
+            return (es ? "Más despacio: el teléfono está muy caliente. " : MenuZh.text("Slower: the phone is hot. ")) + now(j, es);
         if (j.status.equals("paused-battery"))
-            return es ? "En pausa: queda poca batería. Conecta el cargador." : "Paused: the battery is low. Plug in the charger.";
+            return es ? "En pausa: queda poca batería. Conecta el cargador." : MenuZh.text("Paused: the battery is low. Plug in the charger.");
         if (j.attempt > 1)  // (its process closed by the system: going on by itself, BuilderService.RETRIES)
-            return (es ? "Sigue tras un corte del sistema. " : "Going on after the system closed it. ") + now(j, es);
+            return (es ? "Sigue tras un corte del sistema. " : MenuZh.text("Going on after the system closed it. ")) + now(j, es);
         return now(j, es);
     }
 
@@ -53,14 +53,14 @@ final class BuilderText {
         String s = stage(j.stage, es);
         if (j.stage.equals("tools")) {
             if (j.detail.startsWith("download:"))
-                return (es ? "Descargando " : "Downloading ") + toolName(j.detail.substring(9)) + ": " + (j.done >> 20) + " / "
+                return (es ? "Descargando " : MenuZh.text("Downloading ")) + toolName(j.detail.substring(9)) + ": " + (j.done >> 20) + " / "
                         + (j.total >> 20) + " MB";
-            if (j.detail.startsWith("unpack:")) return (es ? "Preparando " : "Setting up ") + toolName(j.detail.substring(7));
+            if (j.detail.startsWith("unpack:")) return (es ? "Preparando " : MenuZh.text("Setting up ")) + toolName(j.detail.substring(7));
             return s;
         }
         if (j.total > 0 && (j.stage.equals("recompile") || j.stage.equals("compile")))
-            return s + ": " + j.done + " / " + j.total + (j.stage.equals("recompile") ? (es ? " funciones" : " functions")
-                                                                                 : (es ? " archivos" : " files"));
+            return s + ": " + j.done + " / " + j.total + (j.stage.equals("recompile") ? (es ? " funciones" : MenuZh.text(" functions"))
+                                                                                 : (es ? " archivos" : MenuZh.text(" files")));
         return s;
     }
 
@@ -78,30 +78,30 @@ final class BuilderText {
         switch (stage) {
             case "space":
                 return es ? "No hay espacio suficiente en el teléfono. Libera espacio (hacen falta alrededor de 1,5 GB mientras se crea) y vuelve a intentarlo: sigue desde donde quedó."
-                          : "There isn't enough free space on the phone. Free some (it needs about 1.5 GB while it builds) and try again: it goes on from where it stopped.";
+                          : MenuZh.text("There isn't enough free space on the phone. Free some (it needs about 1.5 GB while it builds) and try again: it goes on from where it stopped.");
             case "download":
                 return es ? "No se pudieron descargar las herramientas. Revisa la conexión a internet y vuelve a intentarlo: la descarga sigue desde donde quedó."
-                          : "The tools couldn't be downloaded. Check the internet connection and try again: the download goes on from where it stopped.";
+                          : MenuZh.text("The tools couldn't be downloaded. Check the internet connection and try again: the download goes on from where it stopped.");
             case "tools":
                 return es ? "Las herramientas de esta versión de la app no coinciden con la app. Instala la app de nuevo desde la página oficial."
-                          : "This version of the app's tools don't match the app. Install the app again from the official page.";
+                          : MenuZh.text("This version of the app's tools don't match the app. Install the app again from the official page.");
             case "dest":
                 return es ? "No se puede escribir en la carpeta del juego. Elige una carpeta en la memoria del teléfono o en la tarjeta SD a la que el juego tenga acceso."
-                          : "The game's folder can't be written. Choose a folder in the phone's storage or on an SD card the game has access to.";
+                          : MenuZh.text("The game's folder can't be written. Choose a folder in the phone's storage or on an SD card the game has access to.");
             case "extract": case "version": case "mods":
                 return es ? "Tus archivos del juego no son los que hacen falta: exefs de la actualización 1.4.0 y romfs del juego base con la 1.4.0 aplicada, de tu propia copia."
-                          : "Your game files aren't the ones needed: exefs from the 1.4.0 update and romfs of the base game with 1.4.0 applied, from your own copy.";
+                          : MenuZh.text("Your game files aren't the ones needed: exefs from the 1.4.0 update and romfs of the base game with 1.4.0 applied, from your own copy.");
             case "memory":
                 return es ? "El teléfono se quedó sin memoria. Cierra las demás apps y vuelve a intentarlo: sigue desde donde quedó."
-                          : "The phone ran out of memory. Close the other apps and try again: it goes on from where it stopped.";
+                          : MenuZh.text("The phone ran out of memory. Close the other apps and try again: it goes on from where it stopped.");
             case "recompile": case "shaders": case "compile": case "link":
                 return es ? "La herramienta falló al crear el código. Vuelve a intentarlo (sigue desde donde quedó); si vuelve a fallar, comparte el registro de la creación."
                           : "The tool failed while building the code. Try again (it goes on from where it stopped); if it fails again, share the build's log.";
             case "install":
                 return es ? "No se pudo copiar el código del juego a la carpeta del juego. Revisa el espacio y el acceso a la carpeta."
-                          : "The game code couldn't be copied to the game's folder. Check the space and the access to the folder.";
+                          : MenuZh.text("The game code couldn't be copied to the game's folder. Check the space and the access to the folder.");
             default:
-                return es ? "La creación se detuvo. Vuelve a intentarlo: sigue desde donde quedó." : "The build stopped. Try again: it goes on from where it stopped.";
+                return es ? "La creación se detuvo. Vuelve a intentarlo: sigue desde donde quedó." : MenuZh.text("The build stopped. Try again: it goes on from where it stopped.");
         }
     }
 }

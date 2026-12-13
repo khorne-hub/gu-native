@@ -116,8 +116,8 @@ public class LogShareActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(24), dp(16), dp(24), dp(18));
         box.setBackground(plate(WINE));
-        box.addView(text(crash ? (es ? "El juego se cerró por un error" : "The game stopped because of an error")
-                               : (es ? "Compartir registro" : "Share log"), 19, GOLD, true));
+        box.addView(text(crash ? (es ? "El juego se cerró por un error" : MenuZh.text("The game stopped because of an error"))
+                               : (es ? "Compartir registro" : MenuZh.text("Share log")), 19, GOLD, true));
         LinearLayout.LayoutParams gap = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
                                                                       LinearLayout.LayoutParams.WRAP_CONTENT);
         gap.setMargins(0, dp(12), 0, 0);
@@ -135,17 +135,17 @@ public class LogShareActivity extends Activity {
             box.addView(text(es ? "El juego quiso usar algo que cargó y no está: casi siempre un archivo que pide un mod o un "
                                   + "plugin de Forge (que falta, o el mod es para otra versión). Apaga los mods, vuelve a entrar y "
                                   + "después actívalos de a uno. El registro nombra los últimos archivos que leyó el juego."
-                                : "The game tried to use something it had loaded that isn't there: nearly always a file a mod or "
-                                  + "a Forge plugin asks for (missing, or the mod is for another version). Turn the mods off, start "
-                                  + "again, then turn them on one at a time. The log names the files the game read last.",
+                                : MenuZh.text("The game tried to use something it had loaded that isn't there: nearly always a file a mod or ")
+                                  + MenuZh.text("a Forge plugin asks for (missing, or the mod is for another version). Turn the mods off, start ")
+                                  + MenuZh.text("again, then turn them on one at a time. The log names the files the game read last."),
                              15, GOLD, false), gap);
         else if ("null_call".equals(why))
             box.addView(text(es ? "El juego quiso usar algo que cargó y no está: casi siempre un archivo del juego que falta o está "
                                   + "dañado. En el juego, Sistema › Tu partida › Verificar archivos del juego los revisa. El "
                                   + "registro nombra los últimos archivos que leyó el juego."
-                                : "The game tried to use something it had loaded that isn't there: nearly always a file of the "
-                                  + "game's that is missing or damaged. In the game, System › Your game › Verify game files checks "
-                                  + "them. The log names the files the game read last.", 15, GOLD, false), gap);
+                                : MenuZh.text("The game tried to use something it had loaded that isn't there: nearly always a file of the ")
+                                  + MenuZh.text("game's that is missing or damaged. In the game, System › Your game › Verify game files checks ")
+                                  + MenuZh.text("them. The log names the files the game read last."), 15, GOLD, false), gap);
         if (crash && "file_cut".equals(getIntent().getStringExtra(EXTRA_WHY)))
             box.addView(text(es ? "Uno de los archivos del juego es más corto de lo que debería, o está dañado: se cortó al "
                                   + "copiarlo. Vuelve a copiar la carpeta romfs al dispositivo. En el juego, Sistema › Tu "
@@ -157,11 +157,11 @@ public class LogShareActivity extends Activity {
         // reports made with one are known; DriverActivity's driver.txt has the name it shows)
         if (crash) {
             String driver = ownDriver();
-            box.addView(text(driver == null ? (es ? "Driver de GPU: el del sistema." : "GPU driver: the system's.")
+            box.addView(text(driver == null ? (es ? "Driver de GPU: el del sistema." : MenuZh.text("GPU driver: the system's."))
                                             : (es ? "Driver de GPU: " + driver + " (uno tuyo, no el del sistema). Si el juego "
                                                     + "no arranca con él, la app vuelve sola al del sistema."
-                                                  : "GPU driver: " + driver + " (one of your own, not the system's). If the "
-                                                    + "game doesn't start with it, the app goes back to the system's by itself."),
+                                                  : MenuZh.text("GPU driver: ") + driver + MenuZh.text(" (one of your own, not the system's). If the ")
+                                                    + MenuZh.text("game doesn't start with it, the app goes back to the system's by itself.")),
                              14, driver == null ? CREAM : GOLD, false), gap);
         }
         box.addView(text(es ? "El registro explica qué pasó y en qué teléfono: el modelo y su sistema, la memoria, la batería y "
@@ -179,13 +179,13 @@ public class LogShareActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER);
         row.setPadding(0, dp(18), 0, 0);
-        Button share = button(es ? "Compartir registro" : "Share log", true);
+        Button share = button(es ? "Compartir registro" : MenuZh.text("Share log"), true);
         share.setOnClickListener(v -> share());
         shareButton = share;
         LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(190), dp(46));
         size.setMargins(dp(8), 0, dp(8), 0);
         row.addView(share, size);
-        Button close = button(es ? "Cerrar" : "Close", false);
+        Button close = button(es ? "Cerrar" : MenuZh.text("Close"), false);
         close.setOnClickListener(v -> finish());
         row.addView(close, new LinearLayout.LayoutParams(size));
         box.addView(row);
@@ -209,7 +209,7 @@ public class LogShareActivity extends Activity {
         sharing = true;
         final String label = shareButton.getText().toString();
         shareButton.setEnabled(false);
-        shareButton.setText(es ? "Preparando…" : "Preparing…");
+        shareButton.setText(es ? "Preparando…" : MenuZh.text("Preparing…"));
         final boolean crash = getIntent().getBooleanExtra(EXTRA_CRASH, false);
         new Thread(() -> {
             waitSystemLines();
@@ -236,7 +236,7 @@ public class LogShareActivity extends Activity {
                 send.putExtra(Intent.EXTRA_STREAM, uri);
                 send.setClipData(ClipData.newRawUri("MHGU log", uri));
                 send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-                startActivity(Intent.createChooser(send, es ? "Compartir registro" : "Share log"));
+                startActivity(Intent.createChooser(send, es ? "Compartir registro" : MenuZh.text("Share log")));
             });
         }, "mhgu-share").start();
     }

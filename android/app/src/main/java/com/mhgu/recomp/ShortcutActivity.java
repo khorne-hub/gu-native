@@ -73,11 +73,11 @@ public class ShortcutActivity extends Activity {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(pad * 2, Look.dp(this, 8), pad * 2, Look.dp(this, 6));
 
-        TextView title = Look.text(this, es ? "ACCESO DIRECTO CON TU IMAGEN" : "SHORTCUT WITH YOUR IMAGE", 20, Look.GOLD, true);
+        TextView title = Look.text(this, es ? "ACCESO DIRECTO CON TU IMAGEN" : MenuZh.text("SHORTCUT WITH YOUR IMAGE"), 20, Look.GOLD, true);
         title.setGravity(Gravity.CENTER);
         page.addView(title);
         TextView intro = Look.text(this, es ? "Un acceso directo al juego en tu pantalla de inicio, con la imagen y el nombre que quieras."
-                                            : "A shortcut to the game on your home screen, with the picture and the name you want.", 14, Look.CREAM, false);
+                                            : MenuZh.text("A shortcut to the game on your home screen, with the picture and the name you want."), 14, Look.CREAM, false);
         intro.setGravity(Gravity.CENTER);
         intro.setPadding(0, Look.dp(this, 2), 0, Look.dp(this, 10));
         page.addView(intro);
@@ -94,7 +94,7 @@ public class ShortcutActivity extends Activity {
 
         LinearLayout right = new LinearLayout(this);
         right.setOrientation(LinearLayout.VERTICAL);
-        right.addView(Look.text(this, es ? "NOMBRE" : "NAME", 13, Look.GOLD, true));
+        right.addView(Look.text(this, es ? "NOMBRE" : MenuZh.text("NAME"), 13, Look.GOLD, true));
         name = new EditText(this);
         name.setSingleLine(true);
         name.setFilters(new InputFilter[] {new InputFilter.LengthFilter(24)});
@@ -132,11 +132,11 @@ public class ShortcutActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER);
         row.setPadding(0, 0, 0, Look.dp(this, 10));
-        Button pick = Look.button(this, es ? "Elegir imagen" : "Choose a picture", true);
+        Button pick = Look.button(this, es ? "Elegir imagen" : MenuZh.text("Choose a picture"), true);
         pick.setOnClickListener(v -> openPicker());
-        add = Look.button(this, es ? "Poner en el inicio" : "Add to home screen", true);
+        add = Look.button(this, es ? "Poner en el inicio" : MenuZh.text("Add to home screen"), true);
         add.setOnClickListener(v -> place());
-        Button leave = Look.button(this, es ? "Volver" : "Back", false);
+        Button leave = Look.button(this, es ? "Volver" : MenuZh.text("Back"), false);
         leave.setOnClickListener(v -> finish());
         for (Button b : new Button[] {pick, add, leave}) {
             LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, Look.dp(this, 46));
@@ -161,7 +161,7 @@ public class ShortcutActivity extends Activity {
         pick.requestFocus();  // (a controller: A presses it)
         ShortcutManager sm = getSystemService(ShortcutManager.class);
         if (sm == null || !sm.isRequestPinShortcutSupported())
-            say(es ? "Tu pantalla de inicio no acepta accesos directos de apps." : "Your home screen doesn't accept shortcuts from apps.", true);
+            say(es ? "Tu pantalla de inicio no acepta accesos directos de apps." : MenuZh.text("Your home screen doesn't accept shortcuts from apps."), true);
     }
 
     private void say(String s, boolean bad) {
@@ -177,7 +177,7 @@ public class ShortcutActivity extends Activity {
         try {
             startActivityForResult(intent, PICK);
         } catch (ActivityNotFoundException e) {
-            say(es ? "Este teléfono no tiene selector de archivos." : "This phone has no file picker.", true);
+            say(es ? "Este teléfono no tiene selector de archivos." : MenuZh.text("This phone has no file picker."), true);
         }
     }
 
@@ -187,7 +187,7 @@ public class ShortcutActivity extends Activity {
         if (code != PICK || result != RESULT_OK || data == null || data.getData() == null) return;
         Bitmap b = load(data.getData());
         if (b == null) {
-            say(es ? "No se pudo abrir esa imagen. Prueba con otra (PNG o JPG)." : "That picture could not be opened. Try another one (PNG or JPG).", true);
+            say(es ? "No se pudo abrir esa imagen. Prueba con otra (PNG o JPG)." : MenuZh.text("That picture could not be opened. Try another one (PNG or JPG)."), true);
             return;
         }
         icon = b;
@@ -195,7 +195,7 @@ public class ShortcutActivity extends Activity {
         add.setEnabled(true);
         add.setAlpha(1f);
         add.requestFocus();
-        say(es ? "Así se va a ver. Elige el nombre y toca Poner en el inicio." : "This is how it will look. Pick the name and tap Add to home screen.", false);
+        say(es ? "Así se va a ver. Elige el nombre y toca Poner en el inicio." : MenuZh.text("This is how it will look. Pick the name and tap Add to home screen."), false);
     }
 
     /** The picture chosen as the icon's square: read at about the size needed, its middle square, ICON pixels a side. */
@@ -244,7 +244,7 @@ public class ShortcutActivity extends Activity {
         if (icon == null) return;
         ShortcutManager sm = getSystemService(ShortcutManager.class);
         if (sm == null || !sm.isRequestPinShortcutSupported()) {
-            say(es ? "Tu pantalla de inicio no acepta accesos directos de apps." : "Your home screen doesn't accept shortcuts from apps.", true);
+            say(es ? "Tu pantalla de inicio no acepta accesos directos de apps." : MenuZh.text("Your home screen doesn't accept shortcuts from apps."), true);
             return;
         }
         String label = name.getText().toString().trim();
@@ -252,7 +252,7 @@ public class ShortcutActivity extends Activity {
         Intent launch = getPackageManager().getLaunchIntentForPackage(getPackageName());
         ComponentName entry = launch != null ? launch.getComponent() : null;
         if (entry == null) {
-            say(es ? "No se encontró la pantalla de inicio de la app." : "The app's start screen was not found.", true);
+            say(es ? "No se encontró la pantalla de inicio de la app." : MenuZh.text("The app's start screen was not found."), true);
             return;
         }
         // (as the app's icon opens it: a game already running comes back as it was)
@@ -275,16 +275,16 @@ public class ShortcutActivity extends Activity {
             if (placed) {
                 sm.updateShortcuts(Collections.singletonList(info));
                 say(es ? "Listo: el acceso directo de tu pantalla de inicio ya tiene esta imagen y este nombre."
-                       : "Done: the shortcut on your home screen now has this picture and name.", false);
+                       : MenuZh.text("Done: the shortcut on your home screen now has this picture and name."), false);
             } else if (sm.requestPinShortcut(info, null)) {
-                say(es ? "Tu pantalla de inicio te pide confirmar dónde ponerlo." : "Your home screen asks you to confirm where it goes.", false);
+                say(es ? "Tu pantalla de inicio te pide confirmar dónde ponerlo." : MenuZh.text("Your home screen asks you to confirm where it goes."), false);
             } else {
-                say(es ? "Tu pantalla de inicio no lo aceptó." : "Your home screen didn't accept it.", true);
+                say(es ? "Tu pantalla de inicio no lo aceptó." : MenuZh.text("Your home screen didn't accept it."), true);
             }
             Log.i(TAG, "shortcut: " + (placed ? "updated" : "asked to place") + " \"" + label + "\"");
         } catch (IllegalArgumentException | IllegalStateException e) {  // (the app in the background, a rate limit)
             Log.e(TAG, "shortcut: " + e);
-            say(es ? "No se pudo ahora. Vuelve a intentarlo en un momento." : "It couldn't be done now. Try again in a moment.", true);
+            say(es ? "No se pudo ahora. Vuelve a intentarlo en un momento." : MenuZh.text("It couldn't be done now. Try again in a moment."), true);
         }
     }
 }

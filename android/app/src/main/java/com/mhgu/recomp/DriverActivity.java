@@ -100,7 +100,7 @@ public class DriverActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(24), dp(14), dp(24), dp(16));
         box.setBackground(plate(WINE));
-        TextView title = text(es ? "DRIVER DE GPU" : "GPU DRIVER", 20, GOLD, true);
+        TextView title = text(es ? "DRIVER DE GPU" : MenuZh.text("GPU DRIVER"), 20, GOLD, true);
         title.setGravity(Gravity.CENTER);
         box.addView(title);
         TextView warn = text(es
@@ -114,7 +114,7 @@ public class DriverActivity extends Activity {
         box.addView(warn);
         TextView body = text(es
                 ? "Agrega un .zip con meta.json y la librería (el formato de los paquetes de drivers para emuladores)."
-                : "Add a .zip with meta.json and the library (the format of the driver packages for emulators).",
+                : MenuZh.text("Add a .zip with meta.json and the library (the format of the driver packages for emulators)."),
                 14, CREAM, false);
         body.setPadding(0, dp(10), 0, dp(10));
         body.setLineSpacing(dp(1), 1);
@@ -130,7 +130,7 @@ public class DriverActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER);
         row.setPadding(0, dp(12), 0, 0);
-        add = button(es ? "Agregar driver" : "Add a driver", true, BRONZE);
+        add = button(es ? "Agregar driver" : MenuZh.text("Add a driver"), true, BRONZE);
         add.setOnClickListener(v -> {
             Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
             pick.addCategory(Intent.CATEGORY_OPENABLE);
@@ -140,7 +140,7 @@ public class DriverActivity extends Activity {
         LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(190), dp(46));
         size.setMargins(dp(8), 0, dp(8), 0);
         row.addView(add, size);
-        Button close = button(es ? "Cerrar" : "Close", false, BRONZE);
+        Button close = button(es ? "Cerrar" : MenuZh.text("Close"), false, BRONZE);
         close.setOnClickListener(v -> {
             if (changed) restart();
             else finish();
@@ -162,7 +162,7 @@ public class DriverActivity extends Activity {
 
         File failed = new File(root(), "failed");
         if (failed.isFile()) {
-            say((es ? "No funcionó: " : "It didn't work: ") + firstLine(failed) + (es ? ". Se usa el del sistema." : ". The system's is in use."), true);
+            say((es ? "No funcionó: " : MenuZh.text("It didn't work: ")) + firstLine(failed) + (es ? ". Se usa el del sistema." : MenuZh.text(". The system's is in use.")), true);
             failed.delete();
         }
         refresh();
@@ -197,7 +197,7 @@ public class DriverActivity extends Activity {
     private void refresh() {
         list.removeAllViews();
         String picked = firstLine(new File(root(), "selected"));
-        Button system = button((picked.isEmpty() ? "● " : "") + (es ? "Driver del sistema" : "The system's driver"), picked.isEmpty(), picked.isEmpty() ? LIT : BRONZE);
+        Button system = button((picked.isEmpty() ? "● " : "") + (es ? "Driver del sistema" : MenuZh.text("The system's driver")), picked.isEmpty(), picked.isEmpty() ? LIT : BRONZE);
         system.setOnClickListener(v -> choose(null, null));
         LinearLayout.LayoutParams wide = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(46));
         wide.setMargins(0, dp(4), 0, dp(4));
@@ -214,7 +214,7 @@ public class DriverActivity extends Activity {
             Button use = button((on ? "● " : "") + info.get(0), on, on ? LIT : BRONZE);
             use.setOnClickListener(v -> choose(d.getName(), info.get(1)));
             row.addView(use, new LinearLayout.LayoutParams(0, dp(46), 1));
-            Button remove = button(es ? "Quitar" : "Remove", false, BRONZE);
+            Button remove = button(es ? "Quitar" : MenuZh.text("Remove"), false, BRONZE);
             remove.setOnClickListener(v -> {
                 if (on) choose(null, null);
                 delete(d);
@@ -263,13 +263,13 @@ public class DriverActivity extends Activity {
             try (FileWriter w = new FileWriter(selected)) {
                 w.write(folder + "\n" + library + "\n");
             } catch (IOException e) {
-                say((es ? "No se pudo guardar: " : "Could not save it: ") + e.getMessage(), true);
+                say((es ? "No se pudo guardar: " : MenuZh.text("Could not save it: ")) + e.getMessage(), true);
                 return;
             }
         }
         changed = true;
-        closeButton.setText(es ? "Reiniciar el juego" : "Restart the game");
-        say(es ? "Se aplica al reiniciar el juego. Guarda antes tu partida." : "It applies when the game restarts. Save your game first.", false);
+        closeButton.setText(es ? "Reiniciar el juego" : MenuZh.text("Restart the game"));
+        say(es ? "Se aplica al reiniciar el juego. Guarda antes tu partida." : MenuZh.text("It applies when the game restarts. Save your game first."), false);
         refresh();
     }
 
@@ -294,7 +294,7 @@ public class DriverActivity extends Activity {
         if (request != PICK || result != RESULT_OK || data == null || data.getData() == null) return;
         Uri zip = data.getData();
         add.setEnabled(false);
-        say(es ? "Instalando…" : "Installing…", false);
+        say(es ? "Instalando…" : MenuZh.text("Installing…"), false);
         new Thread(() -> {
             String name = null, error = null;
             try {
@@ -306,8 +306,8 @@ public class DriverActivity extends Activity {
             final String done = name, why = error;
             runOnUiThread(() -> {
                 add.setEnabled(true);
-                if (done != null) say((es ? "Instalado: " : "Installed: ") + done + (es ? ". Tócalo para usarlo." : ". Tap it to use it."), false);
-                else say((es ? "No se pudo instalar: " : "Could not install it: ") + why, true);
+                if (done != null) say((es ? "Instalado: " : MenuZh.text("Installed: ")) + done + (es ? ". Tócalo para usarlo." : MenuZh.text(". Tap it to use it.")), false);
+                else say((es ? "No se pudo instalar: " : MenuZh.text("Could not install it: ")) + why, true);
                 refresh();
             });
         }).start();
@@ -334,7 +334,7 @@ public class DriverActivity extends Activity {
                     try (OutputStream out = new FileOutputStream(new File(tmp, base))) {
                         for (int n; (n = z.read(buf)) > 0; ) {
                             total += n;
-                            if (total > MAX_BYTES) throw new IOException(es ? "demasiado grande" : "too large");
+                            if (total > MAX_BYTES) throw new IOException(es ? "demasiado grande" : MenuZh.text("too large"));
                             out.write(buf, 0, n);
                         }
                     }
@@ -344,13 +344,13 @@ public class DriverActivity extends Activity {
         }
         if (libs.isEmpty()) {
             delete(tmp);
-            throw new IOException(es ? "el zip no trae ninguna librería .so" : "the zip has no .so library");
+            throw new IOException(es ? "el zip no trae ninguna librería .so" : MenuZh.text("the zip has no .so library"));
         }
         String library = meta != null ? meta.optString("libraryName", "") : "";
         if (library.isEmpty() || !libs.contains(library)) library = libs.get(0);
         if (!arm64(new File(tmp, library))) {
             delete(tmp);
-            throw new IOException(es ? "no es una librería para ARM de 64 bits" : "not a 64-bit ARM library");
+            throw new IOException(es ? "no es una librería para ARM de 64 bits" : MenuZh.text("not a 64-bit ARM library"));
         }
         library = ownName(tmp, library);
         String shown = meta != null ? meta.optString("name", "") : "";

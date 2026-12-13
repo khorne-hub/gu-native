@@ -54,7 +54,7 @@ public class SaveFolderActivity extends Activity {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(pad * 2, Look.dp(this, 8), pad * 2, Look.dp(this, 6));
 
-        TextView title = Look.text(this, es ? "CARPETA DE PARTIDAS" : "SAVE FOLDER", 20, Look.GOLD, true);
+        TextView title = Look.text(this, es ? "CARPETA DE PARTIDAS" : MenuZh.text("SAVE FOLDER"), 20, Look.GOLD, true);
         title.setGravity(Gravity.CENTER);
         page.addView(title);
         // (an SD card only from Android 11: before, Android lets no app write on a removable card outside its own folder,
@@ -89,10 +89,10 @@ public class SaveFolderActivity extends Activity {
         LinearLayout kpRow = new LinearLayout(this);
         kpRow.setGravity(Gravity.CENTER);
         kpRow.setBaselineAligned(false);
-        khorneUse = Look.button(this, es ? "Usar khorne-ports (sincronizar)" : "Use khorne-ports (sync)", true);
+        khorneUse = Look.button(this, es ? "Usar khorne-ports (sincronizar)" : MenuZh.text("Use khorne-ports (sync)"), true);
         khorneUse.setOnClickListener(v -> khorne());
         kpRow.addView(khorneUse, params(khorneUse, 1));
-        Button help = Look.button(this, es ? "Sincronizar entre dispositivos" : "Sync between devices", false);
+        Button help = Look.button(this, es ? "Sincronizar entre dispositivos" : MenuZh.text("Sync between devices"), false);
         help.setOnClickListener(v -> help(this));
         kpRow.addView(help, params(help, 1));
         kp.addView(kpRow);
@@ -102,7 +102,7 @@ public class SaveFolderActivity extends Activity {
 
         LinearLayout columns = new LinearLayout(this);
         columns.setOrientation(LinearLayout.HORIZONTAL);
-        columns.addView(column(es ? "CÓMO FUNCIONA" : "HOW IT WORKS", es
+        columns.addView(column(es ? "CÓMO FUNCIONA" : MenuZh.text("HOW IT WORKS"), es
                 ? "• Tu partida se copia a la carpeta antes de cambiar nada.\n"
                   + "• Si la carpeta ya tiene una partida, eliges cuál se queda; la otra queda guardada en una copia, en save_backups.\n"
                   + "• El juego se reinicia para usar la carpeta: guarda antes."
@@ -110,7 +110,7 @@ public class SaveFolderActivity extends Activity {
                   + "• If the folder already has a save, you choose which one stays; the other is kept in a copy, in save_backups.\n"
                   + "• The game restarts to use the folder: save first.", true),
                 new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        columns.addView(column(es ? "EN DOS DISPOSITIVOS" : "ON TWO DEVICES", es
+        columns.addView(column(es ? "EN DOS DISPOSITIVOS" : MenuZh.text("ON TWO DEVICES"), es
                 ? "• Caza en uno a la vez.\n"
                   + "• Deja que la app de sincronización termine antes de abrir el juego en el otro.\n"
                   + "• Los dos comparten los mismos tres cazadores."
@@ -141,10 +141,10 @@ public class SaveFolderActivity extends Activity {
         choose = Look.button(this, "", true);
         choose.setOnClickListener(v -> choose());
         row.addView(choose, params(choose, 1.3f));
-        own = Look.button(this, es ? "Usar la carpeta propia del juego" : "Use the game's own folder", false);
+        own = Look.button(this, es ? "Usar la carpeta propia del juego" : MenuZh.text("Use the game's own folder"), false);
         own.setOnClickListener(v -> backToOwn());
         row.addView(own, params(own, 1.3f));
-        Button leave = Look.button(this, es ? "Cancelar" : "Cancel", false);
+        Button leave = Look.button(this, es ? "Cancelar" : MenuZh.text("Cancel"), false);
         leave.setOnClickListener(v -> { if (gate) backToGate(); else finish(); });
         row.addView(leave, params(leave, 0.8f));
         whole.addView(row);
@@ -185,11 +185,11 @@ public class SaveFolderActivity extends Activity {
 
     private void refresh() {
         File f = SaveFolder.chosen(this);
-        now.setText(f == null ? (es ? "Ahora: la carpeta propia del juego" : "Now: the game's own folder")
-                              : (es ? "Ahora: " : "Now: ") + shown(f));
+        now.setText(f == null ? (es ? "Ahora: la carpeta propia del juego" : MenuZh.text("Now: the game's own folder"))
+                              : (es ? "Ahora: " : MenuZh.text("Now: ")) + shown(f));
         own.setVisibility(f == null ? View.GONE : View.VISIBLE);
-        choose.setText(SaveFolder.hasAccess(this) ? (es ? "Elegir carpeta" : "Choose folder")
-                                                  : (es ? "Dar permiso y elegir carpeta" : "Give permission and choose folder"));
+        choose.setText(SaveFolder.hasAccess(this) ? (es ? "Elegir carpeta" : MenuZh.text("Choose folder"))
+                                                  : (es ? "Dar permiso y elegir carpeta" : MenuZh.text("Give permission and choose folder")));
         boolean uses = SaveFolder.usesKhorne(this);
         String mine = "khorne-ports/" + SaveFolder.KP_PORT;
         khorneText.setText(uses
@@ -228,7 +228,7 @@ public class SaveFolderActivity extends Activity {
             return;
         }
         say(es ? "Activa el acceso a todos los archivos y vuelve. El juego solo escribe en la carpeta de partidas que elijas."
-               : "Turn on access to all files and come back. The game only writes in the save folder you choose.", false);
+               : MenuZh.text("Turn on access to all files and come back. The game only writes in the save folder you choose."), false);
         try {
             startActivity(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + getPackageName())));
         } catch (ActivityNotFoundException e) {
@@ -304,24 +304,24 @@ public class SaveFolderActivity extends Activity {
         if (!SaveFolder.makeKhorne(a)) {
             Look.notice(a, "KHORNE-PORTS", es ? "No se pudo crear " + SaveFolder.khorneFolder(a) + ". No se cambió nada."
                                               : "Couldn't make " + SaveFolder.khorneFolder(a) + ". Nothing was changed.",
-                    new Look.Choice(es ? "Continuar" : "Continue", true, cancel));
+                    new Look.Choice(es ? "Continuar" : MenuZh.text("Continue"), true, cancel));
             return;
         }
         File to = SaveFolder.khorneFolder(a), from = SaveFolder.active(a);
         SaveFolder.Info there = SaveFolder.describe(to), here = SaveFolder.describe(from);
         String restart = restarts ? "\n\n" + (es ? "El juego se reinicia: guarda antes lo que no quieras perder."
-                                                 : "The game restarts: save first if you have progress to keep.") : "";
+                                                 : MenuZh.text("The game restarts: save first if you have progress to keep.")) : "";
         if (there.valid && here.valid && SaveFolder.fingerprint(to) != SaveFolder.fingerprint(from)) {
             boolean folderNewer = there.time > here.time;
             String newer = es ? " (la más nueva)" : " (the newer)";
             Look.notice(a, es ? "KHORNE-PORTS YA TIENE UNA PARTIDA DE " + SaveFolder.KP_PORT : "KHORNE-PORTS ALREADY HAS AN " + SaveFolder.KP_PORT + " SAVE",
                     (es ? "En khorne-ports: " : "In khorne-ports: ") + SaveFolder.line(there, es) + (there.time > here.time ? newer : "") + "\n"
-                    + (es ? "En este dispositivo: " : "On this device: ") + SaveFolder.line(here, es) + (here.time > there.time ? newer : "") + "\n\n"
+                    + (es ? "En este dispositivo: " : MenuZh.text("On this device: ")) + SaveFolder.line(here, es) + (here.time > there.time ? newer : "") + "\n\n"
                     + (es ? "Elige con cuál seguir. La otra queda guardada en una copia, en save_backups: no se pierde ninguna."
                           : "Choose the one to go on with. The other is kept in a copy, in save_backups: neither is lost.") + restart,
                     new Look.Choice(es ? "Usar la de khorne-ports" : "Use the one in khorne-ports", folderNewer, () -> use.accept(true)),
-                    new Look.Choice(es ? "Usar la de este dispositivo" : "Use this device's", !folderNewer, () -> use.accept(false)),
-                    new Look.Choice(es ? "Cancelar" : "Cancel", false, cancel));
+                    new Look.Choice(es ? "Usar la de este dispositivo" : MenuZh.text("Use this device's"), !folderNewer, () -> use.accept(false)),
+                    new Look.Choice(es ? "Cancelar" : MenuZh.text("Cancel"), false, cancel));
             return;
         }
         String body = there.valid && here.valid
@@ -335,11 +335,11 @@ public class SaveFolderActivity extends Activity {
                         + "en save_backups; después el juego la usa desde ahí."
                       : "Your save (" + SaveFolder.line(here, es) + ") is copied to " + where + ", checked, and kept in a copy in "
                         + "save_backups too; then the game uses it from there.")
-                : (es ? "El juego guardará tu partida en " + where + "." : "The game will keep your save in " + where + ".");
+                : (es ? "El juego guardará tu partida en " + where + "." : MenuZh.text("The game will keep your save in ") + where + ".");
         Look.notice(a, "KHORNE-PORTS", body + restart,
-                new Look.Choice(restarts ? (es ? "Usar y reiniciar" : "Use it and restart") : (es ? "Usar" : "Use it"), true,
+                new Look.Choice(restarts ? (es ? "Usar y reiniciar" : MenuZh.text("Use it and restart")) : (es ? "Usar" : "Use it"), true,
                         () -> use.accept(there.valid)),
-                new Look.Choice(es ? "Cancelar" : "Cancel", false, cancel));
+                new Look.Choice(es ? "Cancelar" : MenuZh.text("Cancel"), false, cancel));
     }
 
     /** Sync between devices: how, in short (the games ask for no account and upload nothing: the player's sync app does). */
@@ -358,17 +358,17 @@ public class SaveFolderActivity extends Activity {
                   + "/sdcard/khorne-ports both ways with that same folder of your cloud.\n"
                   + "• Play on one device at a time, and wait until the app has uploaded the save before opening the game on another.\n\n"
                   + "The game asks for no account and uploads nothing: the sync app you choose does the syncing.",
-                new Look.Choice(es ? "Entendido" : "OK", true, null));
+                new Look.Choice(es ? "Entendido" : MenuZh.text("OK"), true, null));
     }
 
     private void browse() {
         File f = SaveFolder.chosen(this);
         File at = f != null ? (f.getName().equals(SaveFolder.SUB) ? f.getParentFile() : f) : null;
-        FolderBrowser.open(this, at, es ? "ELIGE LA CARPETA DE PARTIDAS" : "CHOOSE THE SAVE FOLDER",
+        FolderBrowser.open(this, at, es ? "ELIGE LA CARPETA DE PARTIDAS" : MenuZh.text("CHOOSE THE SAVE FOLDER"),
                 SaveFolder::holdsSave,
-                (dir, holds) -> holds ? (es ? "✓ Aquí hay una partida." : "✓ There is a save here.")
+                (dir, holds) -> holds ? (es ? "✓ Aquí hay una partida." : MenuZh.text("✓ There is a save here."))
                                       : (es ? "Tu partida va en una carpeta llamada MHGU save, que se crea aquí."
-                                            : "Your save goes in a folder named MHGU save, made here."),
+                                            : MenuZh.text("Your save goes in a folder named MHGU save, made here.")),
                 this::picked, this::systemPicker, true);
     }
 
@@ -376,7 +376,7 @@ public class SaveFolderActivity extends Activity {
         try {
             startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PICK);
         } catch (ActivityNotFoundException e) {
-            say(es ? "Este dispositivo no tiene selector de carpetas." : "This device has no folder picker.", true);
+            say(es ? "Este dispositivo no tiene selector de carpetas." : MenuZh.text("This device has no folder picker."), true);
         }
     }
 
@@ -387,7 +387,7 @@ public class SaveFolderActivity extends Activity {
         File dir = FolderBrowser.pathOf(data.getData());
         if (dir == null) {
             say(es ? "Ese lugar no tiene una carpeta real detrás. Usa una carpeta que tu app de sincronización mantenga en el teléfono."
-                   : "That place has no real folder behind it. Use a folder your sync app keeps on the phone.", true);
+                   : MenuZh.text("That place has no real folder behind it. Use a folder your sync app keeps on the phone."), true);
             return;
         }
         picked(dir);
@@ -398,33 +398,33 @@ public class SaveFolderActivity extends Activity {
         if (no != null) { say(no, true); return; }
         File to = SaveFolder.resolve(dir), from = SaveFolder.active(this);
         if (to.equals(SaveFolder.chosen(this))) {
-            say(es ? "Esa ya es tu carpeta de partidas." : "That is your save folder already.", false);
+            say(es ? "Esa ya es tu carpeta de partidas." : MenuZh.text("That is your save folder already."), false);
             return;
         }
         SaveFolder.Info there = SaveFolder.describe(to), here = SaveFolder.describe(from);
         String where = shown(to);
         if (there.valid && here.valid) {
-            Look.notice(this, es ? "ESTA CARPETA YA TIENE UNA PARTIDA" : "THIS FOLDER ALREADY HAS A SAVE",
-                    (es ? "En la carpeta: " : "In the folder: ") + SaveFolder.line(there, es) + "\n"
-                    + (es ? "En este dispositivo: " : "On this device: ") + SaveFolder.line(here, es) + "\n\n"
-                    + (es ? "La que no elijas queda guardada en una copia." : "The one you don't choose is kept in a copy."),
-                    new Look.Choice(es ? "Usar la de la carpeta" : "Use the folder's", true, () -> commit(to, true)),
-                    new Look.Choice(es ? "Usar la de este dispositivo" : "Use this device's", false, () -> commit(to, false)),
-                    new Look.Choice(es ? "Cancelar" : "Cancel", false, null));
+            Look.notice(this, es ? "ESTA CARPETA YA TIENE UNA PARTIDA" : MenuZh.text("THIS FOLDER ALREADY HAS A SAVE"),
+                    (es ? "En la carpeta: " : MenuZh.text("In the folder: ")) + SaveFolder.line(there, es) + "\n"
+                    + (es ? "En este dispositivo: " : MenuZh.text("On this device: ")) + SaveFolder.line(here, es) + "\n\n"
+                    + (es ? "La que no elijas queda guardada en una copia." : MenuZh.text("The one you don't choose is kept in a copy.")),
+                    new Look.Choice(es ? "Usar la de la carpeta" : MenuZh.text("Use the folder's"), true, () -> commit(to, true)),
+                    new Look.Choice(es ? "Usar la de este dispositivo" : MenuZh.text("Use this device's"), false, () -> commit(to, false)),
+                    new Look.Choice(es ? "Cancelar" : MenuZh.text("Cancel"), false, null));
             return;
         }
         String body = there.valid
                 ? (es ? "Se usa la partida de " + where + ": " + SaveFolder.line(there, es) + "."
-                      : "The save in " + where + " is used: " + SaveFolder.line(there, es) + ".")
+                      : MenuZh.text("The save in ") + where + MenuZh.text(" is used: ") + SaveFolder.line(there, es) + ".")
                 : here.valid
                 ? (es ? "Tu partida (" + SaveFolder.line(here, es) + ") se copia a " + where + ", y el juego la usa desde ahí."
-                      : "Your save (" + SaveFolder.line(here, es) + ") is copied to " + where + ", and the game uses it from there.")
-                : (es ? "El juego guardará tu partida en " + where + "." : "The game will keep your save in " + where + ".");
-        Look.notice(this, es ? "CARPETA DE PARTIDAS" : "SAVE FOLDER",
+                      : MenuZh.text("Your save (") + SaveFolder.line(here, es) + MenuZh.text(") is copied to ") + where + MenuZh.text(", and the game uses it from there."))
+                : (es ? "El juego guardará tu partida en " + where + "." : MenuZh.text("The game will keep your save in ") + where + ".");
+        Look.notice(this, es ? "CARPETA DE PARTIDAS" : MenuZh.text("SAVE FOLDER"),
                 body + "\n\n" + (es ? "El juego se reinicia: guarda antes lo que no quieras perder."
-                                    : "The game restarts: save first if you have progress to keep."),
-                new Look.Choice(es ? "Usar y reiniciar" : "Use it and restart", true, () -> commit(to, there.valid)),
-                new Look.Choice(es ? "Cancelar" : "Cancel", false, null));
+                                    : MenuZh.text("The game restarts: save first if you have progress to keep.")),
+                new Look.Choice(es ? "Usar y reiniciar" : MenuZh.text("Use it and restart"), true, () -> commit(to, there.valid)),
+                new Look.Choice(es ? "Cancelar" : MenuZh.text("Cancel"), false, null));
     }
 
     private void backToOwn() {
@@ -432,38 +432,38 @@ public class SaveFolderActivity extends Activity {
         if (f == null) return;
         SaveFolder.Info there = f.isDirectory() ? SaveFolder.describe(f) : new SaveFolder.Info();
         SaveFolder.Info here = SaveFolder.describe(SaveFolder.local(this));
-        String title = es ? "USAR LA CARPETA PROPIA DEL JUEGO" : "USE THE GAME'S OWN FOLDER";
-        String note = es ? "Los archivos de la carpeta de partidas quedan como están." : "The files in the save folder stay as they are.";
+        String title = es ? "USAR LA CARPETA PROPIA DEL JUEGO" : MenuZh.text("USE THE GAME'S OWN FOLDER");
+        String note = es ? "Los archivos de la carpeta de partidas quedan como están." : MenuZh.text("The files in the save folder stay as they are.");
         if (there.valid && here.valid) {
             Look.notice(this, title,
-                    (es ? "En la carpeta: " : "In the folder: ") + SaveFolder.line(there, es) + "\n"
-                    + (es ? "En este dispositivo: " : "On this device: ") + SaveFolder.line(here, es) + "\n\n"
-                    + (es ? "La que no elijas queda guardada en una copia. " : "The one you don't choose is kept in a copy. ") + note,
-                    new Look.Choice(es ? "Usar la de la carpeta" : "Use the folder's", true, () -> commit(null, true)),
-                    new Look.Choice(es ? "Usar la de este dispositivo" : "Use this device's", false, () -> commit(null, false)),
-                    new Look.Choice(es ? "Cancelar" : "Cancel", false, null));
+                    (es ? "En la carpeta: " : MenuZh.text("In the folder: ")) + SaveFolder.line(there, es) + "\n"
+                    + (es ? "En este dispositivo: " : MenuZh.text("On this device: ")) + SaveFolder.line(here, es) + "\n\n"
+                    + (es ? "La que no elijas queda guardada en una copia. " : MenuZh.text("The one you don't choose is kept in a copy. ")) + note,
+                    new Look.Choice(es ? "Usar la de la carpeta" : MenuZh.text("Use the folder's"), true, () -> commit(null, true)),
+                    new Look.Choice(es ? "Usar la de este dispositivo" : MenuZh.text("Use this device's"), false, () -> commit(null, false)),
+                    new Look.Choice(es ? "Cancelar" : MenuZh.text("Cancel"), false, null));
             return;
         }
         String body = there.valid
                 ? (es ? "La partida de la carpeta (" + SaveFolder.line(there, es) + ") se copia a la carpeta propia del juego."
-                      : "The folder's save (" + SaveFolder.line(there, es) + ") is copied to the game's own folder.")
-                : (es ? "El juego vuelve a guardar en su propia carpeta." : "The game keeps its save in its own folder again.");
+                      : MenuZh.text("The folder's save (") + SaveFolder.line(there, es) + MenuZh.text(") is copied to the game's own folder."))
+                : (es ? "El juego vuelve a guardar en su propia carpeta." : MenuZh.text("The game keeps its save in its own folder again."));
         Look.notice(this, title, body + " " + note + "\n\n" + (es ? "El juego se reinicia: guarda antes lo que no quieras perder."
-                                                                 : "The game restarts: save first if you have progress to keep."),
-                new Look.Choice(es ? "Usar y reiniciar" : "Use it and restart", true, () -> commit(null, there.valid)),
-                new Look.Choice(es ? "Cancelar" : "Cancel", false, null));
+                                                                 : MenuZh.text("The game restarts: save first if you have progress to keep.")),
+                new Look.Choice(es ? "Usar y reiniciar" : MenuZh.text("Use it and restart"), true, () -> commit(null, there.valid)),
+                new Look.Choice(es ? "Cancelar" : MenuZh.text("Cancel"), false, null));
     }
 
     /** The choice waits for the next start; the app restarts (the game must not save over what comes next). */
     private void commit(File folder, boolean keepFolder) {
         if (!SaveFolder.setPending(this, folder, keepFolder)) {
-            say(es ? "No se pudo preparar el cambio. No se cambió nada." : "The change could not be prepared. Nothing was changed.", true);
+            say(es ? "No se pudo preparar el cambio. No se cambió nada." : MenuZh.text("The change could not be prepared. Nothing was changed."), true);
             return;
         }
         committed = true;
         choose.setEnabled(false);
         own.setEnabled(false);
-        say(es ? "Reiniciando..." : "Restarting...", false);
+        say(es ? "Reiniciando..." : MenuZh.text("Restarting..."), false);
         restart(this);
     }
 
@@ -485,10 +485,10 @@ public class SaveFolderActivity extends Activity {
         boolean es = Look.es();
         String failed = SaveFolder.applyPending(a);
         if (failed != null) {
-            Look.notice(a, es ? "NO SE CAMBIÓ LA CARPETA DE PARTIDAS" : "THE SAVE FOLDER WASN'T CHANGED",
-                    (es ? "No se pudo cambiar: " : "It couldn't be changed: ") + failed + "\n\n"
-                    + (es ? "No se cambió nada: tu partida sigue donde estaba." : "Nothing was changed: your save is where it was."),
-                    new Look.Choice(es ? "Continuar" : "Continue", true, () -> gate(a, then)));
+            Look.notice(a, es ? "NO SE CAMBIÓ LA CARPETA DE PARTIDAS" : MenuZh.text("THE SAVE FOLDER WASN'T CHANGED"),
+                    (es ? "No se pudo cambiar: " : MenuZh.text("It couldn't be changed: ")) + failed + "\n\n"
+                    + (es ? "No se cambió nada: tu partida sigue donde estaba." : MenuZh.text("Nothing was changed: your save is where it was.")),
+                    new Look.Choice(es ? "Continuar" : MenuZh.text("Continue"), true, () -> gate(a, then)));
             return;
         }
         legacy(a, then, () -> offer(a, then, () -> check(a, then, false)));
@@ -498,19 +498,19 @@ public class SaveFolderActivity extends Activity {
     static void backNotice(Activity a, int what) {
         boolean es = Look.es();
         if (what == SaveFolder.BACK_OPEN)
-            Look.notice(a, es ? "LA PARTIDA ESTÁ ABIERTA EN OTRO DISPOSITIVO" : "THE SAVE IS OPEN ON ANOTHER DEVICE",
+            Look.notice(a, es ? "LA PARTIDA ESTÁ ABIERTA EN OTRO DISPOSITIVO" : MenuZh.text("THE SAVE IS OPEN ON ANOTHER DEVICE"),
                     es ? SaveFolder.otherDevice + " la abrió mientras el juego estaba en segundo plano. Juega en un dispositivo a la vez: "
                          + "si guardas aquí y allá, se perderá una de las dos partidas."
                        : SaveFolder.otherDevice + " opened it while the game was in the background. Play on one device at a time: if you "
                          + "save here and there, one of the two saves will be lost.",
-                    new Look.Choice(es ? "Entendido" : "OK", true, null));
+                    new Look.Choice(es ? "Entendido" : MenuZh.text("OK"), true, null));
         else if (what == SaveFolder.BACK_CHANGED)
             Look.notice(a, es ? "LA PARTIDA CAMBIÓ EN OTRO DISPOSITIVO" : "THE SAVE CHANGED ON ANOTHER DEVICE",
                     es ? "Mientras el juego estaba en segundo plano, otro dispositivo guardó la partida. Si guardas aquí, la pisarás: sal "
                          + "del juego sin guardar y ábrelo de nuevo para seguir con la nueva."
                        : "While the game was in the background, another device saved. If you save here you will overwrite that save: "
                          + "quit without saving and open the game again to go on with the new one.",
-                    new Look.Choice(es ? "Entendido" : "OK", true, null));
+                    new Look.Choice(es ? "Entendido" : MenuZh.text("OK"), true, null));
     }
 
     /**
@@ -564,7 +564,7 @@ public class SaveFolderActivity extends Activity {
                                 + "una sola vez: después está en Carpeta de partidas."
                               : "Your save is copied there before anything changes, and a copy is kept in save_backups. Asked "
                                 + "only once: later it is in Save folder."),
-                new Look.Choice(es ? "Sí" : "Yes", true, () -> {
+                new Look.Choice(es ? "Sí" : MenuZh.text("Yes"), true, () -> {
                     SaveFolder.answerOffer(a, "yes");
                     if (!SaveFolder.hasAccess(a)) {  // (the permission first, on the Save folder screen, which goes on from there)
                         a.startActivity(new Intent(a, SaveFolderActivity.class).putExtra(EXTRA_GATE, true).putExtra(EXTRA_KHORNE, true));
@@ -608,7 +608,7 @@ public class SaveFolderActivity extends Activity {
                     + names + "\n\n"
                     + (es ? "No se borró nada: el juego sigue con la partida de siempre. Si alguna copia es la buena, revísala con tu app de sincronización."
                           : "Nothing was deleted: the game goes on with the save as it is. If a copy is the right one, look at it with your sync app."),
-                    new Look.Choice(es ? "Continuar" : "Continue", true, then));
+                    new Look.Choice(es ? "Continuar" : MenuZh.text("Continue"), true, then));
             return;
         }
         Runnable again = () -> check(a, then, ignoreInUse);
@@ -617,27 +617,27 @@ public class SaveFolderActivity extends Activity {
         if (path.startsWith(root + "/")) path = path.substring(root.length() + 1);
         SaveFolder.Info mine = SaveFolder.describe(SaveFolder.local(a));
         Look.Choice useMine = new Look.Choice(mine.valid ? (es ? "Usar la partida de este dispositivo (" + SaveFolder.when(mine.time) + ")"
-                                                               : "Use this device's save (" + SaveFolder.when(mine.time) + ")")
-                                                         : (es ? "Usar la carpeta propia del juego" : "Use the game's own folder"), false,
+                                                               : MenuZh.text("Use this device's save (") + SaveFolder.when(mine.time) + ")")
+                                                         : (es ? "Usar la carpeta propia del juego" : MenuZh.text("Use the game's own folder")), false,
                 () -> { SaveFolder.forget(a); check(a, then, ignoreInUse); });
-        Look.Choice exit = new Look.Choice(es ? "Salir" : "Exit", false, a::finish);
+        Look.Choice exit = new Look.Choice(es ? "Salir" : MenuZh.text("Exit"), false, a::finish);
         switch (p.kind) {
         case SaveFolder.NOT_FOUND:
-            Look.notice(a, es ? "NO SE ENCUENTRA LA CARPETA DE PARTIDAS" : "SAVE FOLDER NOT FOUND",
+            Look.notice(a, es ? "NO SE ENCUENTRA LA CARPETA DE PARTIDAS" : MenuZh.text("SAVE FOLDER NOT FOUND"),
                     es ? "El juego no llega a " + path + ": una tarjeta SD quitada, o una carpeta movida o renombrada. No se cambió nada."
-                       : "The game can't reach " + path + ": an SD card taken out, or a folder moved or renamed. Nothing was changed.",
-                    new Look.Choice(es ? "Reintentar" : "Try again", true, again),
-                    new Look.Choice(es ? "Elegir carpeta" : "Choose folder", false, () -> {
+                       : MenuZh.text("The game can't reach ") + path + MenuZh.text(": an SD card taken out, or a folder moved or renamed. Nothing was changed."),
+                    new Look.Choice(es ? "Reintentar" : MenuZh.text("Try again"), true, again),
+                    new Look.Choice(es ? "Elegir carpeta" : MenuZh.text("Choose folder"), false, () -> {
                         a.startActivity(new Intent(a, SaveFolderActivity.class).putExtra(EXTRA_GATE, true));
                         a.finish();
                     }),
                     useMine, exit);
             break;
         case SaveFolder.NO_PERMISSION:
-            Look.notice(a, es ? "EL JUEGO PERDIÓ EL PERMISO" : "THE GAME LOST ITS PERMISSION",
+            Look.notice(a, es ? "EL JUEGO PERDIÓ EL PERMISO" : MenuZh.text("THE GAME LOST ITS PERMISSION"),
                     es ? "Para usar tu carpeta de partidas necesita de nuevo el acceso a todos los archivos."
-                       : "To use your save folder it needs access to all files again.",
-                    new Look.Choice(es ? "Dar permiso" : "Give permission", true, () -> {
+                       : MenuZh.text("To use your save folder it needs access to all files again."),
+                    new Look.Choice(es ? "Dar permiso" : MenuZh.text("Give permission"), true, () -> {
                         a.startActivity(new Intent(a, SaveFolderActivity.class).putExtra(EXTRA_GATE, true));
                         a.finish();
                     }),
@@ -645,10 +645,10 @@ public class SaveFolderActivity extends Activity {
             break;
         case SaveFolder.EMPTY: {
             List<Look.Choice> c = new ArrayList<>();
-            c.add(new Look.Choice(es ? "Reintentar" : "Try again", true, again));
+            c.add(new Look.Choice(es ? "Reintentar" : MenuZh.text("Try again"), true, again));
             if (mine.valid)
                 c.add(new Look.Choice(es ? "Poner ahí la partida de este dispositivo (" + SaveFolder.when(mine.time) + ")"
-                                         : "Put this device's save there (" + SaveFolder.when(mine.time) + ")", false, () -> {
+                                         : MenuZh.text("Put this device's save there (") + SaveFolder.when(mine.time) + ")", false, () -> {
                     try {
                         SaveFolder.copySave(SaveFolder.local(a), p.folder);
                     } catch (IOException e) {
@@ -661,11 +661,11 @@ public class SaveFolderActivity extends Activity {
             for (String l : AppHome.read(new File(SaveFolder.home(a), "save_folder_state.txt")).split("\n"))
                 if (l.startsWith("time=")) try { had = Long.parseLong(l.substring(5).trim()); } catch (NumberFormatException ignored) {}
             String date = had > 0 ? SaveFolder.when(had) : "?";
-            Look.notice(a, es ? "LA CARPETA DE PARTIDAS ESTÁ VACÍA" : "THE SAVE FOLDER IS EMPTY",
+            Look.notice(a, es ? "LA CARPETA DE PARTIDAS ESTÁ VACÍA" : MenuZh.text("THE SAVE FOLDER IS EMPTY"),
                     es ? "No hay ninguna partida en " + path + ", pero había una (" + date + "). Puede que tu app de sincronización "
                          + "todavía la esté trayendo: espera y vuelve a intentar."
-                       : "There is no save in " + path + ", but there was one (" + date + "). Your sync app may still be bringing it: "
-                         + "wait and try again.",
+                       : MenuZh.text("There is no save in ") + path + MenuZh.text(", but there was one (") + date + MenuZh.text("). Your sync app may still be bringing it: ")
+                         + MenuZh.text("wait and try again."),
                     c.toArray(new Look.Choice[0]));
             break;
         }
@@ -686,7 +686,7 @@ public class SaveFolderActivity extends Activity {
                 first = false;
             }
             c.add(exit);
-            Look.notice(a, es ? "DOS PARTIDAS EN LA CARPETA" : "TWO SAVES IN THE FOLDER",
+            Look.notice(a, es ? "DOS PARTIDAS EN LA CARPETA" : MenuZh.text("TWO SAVES IN THE FOLDER"),
                     es ? "Tu app de sincronización guardó dos versiones de la partida. Elige con cuál cazar; la otra queda guardada en una copia."
                        : "Your sync app kept two versions of the save. Choose the one to hunt with; the other is kept in a copy.",
                     c.toArray(new Look.Choice[0]));
@@ -695,22 +695,22 @@ public class SaveFolderActivity extends Activity {
         case SaveFolder.MISSED: {
             String date = SaveFolder.when(SaveFolder.missedAt(a));
             SaveFolder.Info there = SaveFolder.describe(p.folder);
-            Look.notice(a, es ? "GUARDADA EN ESTE DISPOSITIVO" : "SAVED ON THIS DEVICE",
+            Look.notice(a, es ? "GUARDADA EN ESTE DISPOSITIVO" : MenuZh.text("SAVED ON THIS DEVICE"),
                     es ? "La última vez no se pudo llegar a la carpeta de partidas, así que el juego guardó aquí (" + date + "). ¿Qué partida conservas?"
-                       : "Last time the save folder couldn't be reached, so the game saved here (" + date + "). Which save do you keep?",
-                    new Look.Choice((es ? "La de este dispositivo (" : "This device's (") + date + ")", true, () -> settle(a, true, again)),
-                    new Look.Choice((es ? "La de la carpeta" : "The folder's") + (there.valid ? " (" + SaveFolder.when(there.time) + ")" : ""),
+                       : MenuZh.text("Last time the save folder couldn't be reached, so the game saved here (") + date + MenuZh.text("). Which save do you keep?"),
+                    new Look.Choice((es ? "La de este dispositivo (" : MenuZh.text("This device's (")) + date + ")", true, () -> settle(a, true, again)),
+                    new Look.Choice((es ? "La de la carpeta" : MenuZh.text("The folder's")) + (there.valid ? " (" + SaveFolder.when(there.time) + ")" : ""),
                             false, () -> settle(a, false, again)),
                     exit);
             break;
         }
         case SaveFolder.IN_USE:
-            Look.notice(a, es ? "LA PARTIDA ESTÁ ABIERTA EN OTRO DISPOSITIVO" : "THE SAVE IS OPEN ON ANOTHER DEVICE",
+            Look.notice(a, es ? "LA PARTIDA ESTÁ ABIERTA EN OTRO DISPOSITIVO" : MenuZh.text("THE SAVE IS OPEN ON ANOTHER DEVICE"),
                     es ? p.device + " la abrió a las " + SaveFolder.when(p.since).substring(11) + " y no la cerró. Cierra el juego ahí y "
                          + "deja que termine la sincronización, o se perderá una de las dos partidas."
-                       : p.device + " opened it at " + SaveFolder.when(p.since).substring(11) + " and hasn't closed it. Close the game "
-                         + "there and let the sync finish, or one of the two saves will be lost.",
-                    new Look.Choice(es ? "Jugar igual" : "Play anyway", false, () -> check(a, then, true)),
+                       : p.device + MenuZh.text(" opened it at ") + SaveFolder.when(p.since).substring(11) + MenuZh.text(" and hasn't closed it. Close the game ")
+                         + MenuZh.text("there and let the sync finish, or one of the two saves will be lost."),
+                    new Look.Choice(es ? "Jugar igual" : MenuZh.text("Play anyway"), false, () -> check(a, then, true)),
                     exit);
             break;
         default:

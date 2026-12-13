@@ -159,7 +159,7 @@ public class ImportActivity extends Activity {
         box.addView(body);
         // (where they go, which is also where they can be put by hand)
         TextView where = text((es ? "También puedes copiarlos tú a esta carpeta del teléfono: "
-                                  : "You can also copy them yourself into this folder on the phone: ") + target().getAbsolutePath(),
+                                  : MenuZh.text("You can also copy them yourself into this folder on the phone: ")) + target().getAbsolutePath(),
                 13, GOLD, false);
         where.setPadding(0, 0, 0, dp(10));
         box.addView(where);
@@ -181,7 +181,7 @@ public class ImportActivity extends Activity {
         LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(dp(190), dp(46));
         size.setMargins(dp(8), 0, dp(8), 0);
         row.addView(add, size);
-        closeButton = button(es ? "Cerrar" : "Close", false, BRONZE);
+        closeButton = button(es ? "Cerrar" : MenuZh.text("Close"), false, BRONZE);
         closeButton.setOnClickListener(v -> {
             if (busy) return;
             if (changed) restart();
@@ -214,7 +214,7 @@ public class ImportActivity extends Activity {
         File[] all = target().listFiles(f -> !f.getName().startsWith("_") && !f.getName().startsWith(".")
                 && (kind == CHEATS ? f.isFile() && f.getName().toLowerCase(Locale.ROOT).endsWith(".txt") : f.isDirectory()));
         if (all == null || all.length == 0) {
-            TextView none = text(es ? "(nada instalado todavía)" : "(nothing installed yet)", 13, CREAM, false);
+            TextView none = text(es ? "(nada instalado todavía)" : MenuZh.text("(nothing installed yet)"), 13, CREAM, false);
             none.setGravity(Gravity.CENTER);
             list.addView(none);
             return;
@@ -226,7 +226,7 @@ public class ImportActivity extends Activity {
             TextView name = text("◆  " + f.getName(), 14, CREAM, false);
             name.setSingleLine(true);
             row.addView(name, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-            Button remove = button(es ? "Quitar" : "Remove", false, BRONZE);
+            Button remove = button(es ? "Quitar" : MenuZh.text("Remove"), false, BRONZE);
             remove.setOnClickListener(v -> {
                 if (busy) return;
                 delete(f);
@@ -242,7 +242,7 @@ public class ImportActivity extends Activity {
 
     private void changed() {
         changed = true;
-        closeButton.setText(es ? "Reiniciar el juego" : "Restart the game");
+        closeButton.setText(es ? "Reiniciar el juego" : MenuZh.text("Restart the game"));
     }
 
     /** Back to the game through PhoenixActivity: these are read at the start. */
@@ -308,7 +308,7 @@ public class ImportActivity extends Activity {
         for (File r : roots) if (dir.getAbsolutePath().startsWith(r.getAbsolutePath())) root = r;
         for (int i = 0; i < roots.size(); i++) {
             File r = roots.get(i);
-            Button t = button(i == 0 ? (es ? "Memoria interna" : "Phone storage") : (es ? "Tarjeta SD" : "SD card"), r.equals(root), r.equals(root) ? LIT : BRONZE);
+            Button t = button(i == 0 ? (es ? "Memoria interna" : MenuZh.text("Phone storage")) : (es ? "Tarjeta SD" : MenuZh.text("SD card")), r.equals(root), r.equals(root) ? LIT : BRONZE);
             t.setOnClickListener(v -> openBrowser(r));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(40));
             lp.setMargins(dp(4), dp(6), dp(4), dp(4));
@@ -323,7 +323,7 @@ public class ImportActivity extends Activity {
         items.setOrientation(LinearLayout.VERTICAL);
         final File here = dir;
         if (!dir.equals(root)) {
-            Button up = button("⬑  " + (es ? "Subir" : "Up"), false, BRONZE);
+            Button up = button("⬑  " + (es ? "Subir" : MenuZh.text("Up")), false, BRONZE);
             up.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
             up.setOnClickListener(v -> openBrowser(here.getParentFile()));
             items.addView(up, rowParams());
@@ -345,7 +345,7 @@ public class ImportActivity extends Activity {
             }
         }
         if (kids == null || kids.length == 0) {
-            TextView none = text(es ? "(vacío)" : "(empty)", 13, CREAM, false);
+            TextView none = text(es ? "(vacío)" : MenuZh.text("(empty)"), 13, CREAM, false);
             none.setPadding(dp(6), dp(8), dp(6), dp(8));
             items.addView(none);
         }
@@ -356,13 +356,13 @@ public class ImportActivity extends Activity {
         row.setGravity(Gravity.CENTER);
         row.setPadding(0, dp(8), 0, 0);
         if (kind != CHEATS) {  // (a folder: the mod itself, or where the DLC are)
-            Button use = button(es ? "Usar esta carpeta" : "Use this folder", true, BRONZE);
+            Button use = button(es ? "Usar esta carpeta" : MenuZh.text("Use this folder"), true, BRONZE);
             use.setOnClickListener(v -> { browser.dismiss(); start(here); });
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44));
             lp.setMargins(dp(5), 0, dp(5), 0);
             row.addView(use, lp);
         }
-        Button cancel = button(es ? "Cancelar" : "Cancel", false, BRONZE);
+        Button cancel = button(es ? "Cancelar" : MenuZh.text("Cancel"), false, BRONZE);
         cancel.setOnClickListener(v -> browser.dismiss());
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(44));
         lp.setMargins(dp(5), 0, dp(5), 0);
@@ -386,7 +386,7 @@ public class ImportActivity extends Activity {
     private void start(File from) {
         busy = true;
         add.setEnabled(false);
-        say(es ? "Copiando…" : "Copying…", false);
+        say(es ? "Copiando…" : MenuZh.text("Copying…"), false);
         new Thread(() -> {
             String done, error = null;
             try {
@@ -402,9 +402,9 @@ public class ImportActivity extends Activity {
                 add.setEnabled(true);
                 if (ok != null) {
                     changed();
-                    say((es ? "Listo: " : "Done: ") + ok + (es ? ". Se aplica al reiniciar el juego." : ". It applies when the game restarts."), false);
+                    say((es ? "Listo: " : MenuZh.text("Done: ")) + ok + (es ? ". Se aplica al reiniciar el juego." : MenuZh.text(". It applies when the game restarts.")), false);
                 } else {
-                    say((es ? "No se pudo: " : "It couldn't be done: ") + why, true);
+                    say((es ? "No se pudo: " : MenuZh.text("It couldn't be done: ")) + why, true);
                 }
                 refresh();
             });
@@ -413,7 +413,7 @@ public class ImportActivity extends Activity {
 
     private void progress() {
         long c = copied, t = total;
-        runOnUiThread(() -> say((es ? "Copiando… " : "Copying… ") + (t > 0 ? (c * 100 / t) + " %" : (c >> 20) + " MB"), false));
+        runOnUiThread(() -> say((es ? "Copiando… " : MenuZh.text("Copying… ")) + (t > 0 ? (c * 100 / t) + " %" : (c >> 20) + " MB"), false));
     }
 
     private void copyFile(File from, File to) throws IOException {
@@ -509,13 +509,13 @@ public class ImportActivity extends Activity {
                     try (OutputStream o = new FileOutputStream(out)) { copyStream(z, o); }
                 }
             }
-            if (!hasModParts(tmp, 0)) { delete(tmp); throw new IOException(es ? "el .zip no trae romfs ni exefs" : "the .zip has no romfs or exefs"); }
+            if (!hasModParts(tmp, 0)) { delete(tmp); throw new IOException(es ? "el .zip no trae romfs ni exefs" : MenuZh.text("the .zip has no romfs or exefs")); }
             delete(to);
             if (!tmp.renameTo(to)) throw new IOException("can't write " + name);
             return name;
         }
         if (!hasModParts(from, 0))
-            throw new IOException(es ? "esa carpeta no tiene romfs ni exefs adentro" : "that folder has no romfs or exefs in it");
+            throw new IOException(es ? "esa carpeta no tiene romfs ni exefs adentro" : MenuZh.text("that folder has no romfs or exefs in it"));
         String name = safeName(base);
         File to = new File(target(), name), tmp = new File(target(), ".new");
         delete(tmp);
@@ -540,7 +540,7 @@ public class ImportActivity extends Activity {
         File start = from.isFile() ? from.getParentFile() : from;
         List<File> found = new ArrayList<>();
         findDlc(start, 0, found);
-        if (found.isEmpty()) throw new IOException(es ? "no hay ningún DLC.dlcp en esa carpeta" : "there is no DLC.dlcp in that folder");
+        if (found.isEmpty()) throw new IOException(es ? "no hay ningún DLC.dlcp en esa carpeta" : MenuZh.text("there is no DLC.dlcp in that folder"));
         total = 0;
         for (File d : found) total += sizeOf(d);
         int n = 0, next = 1;
@@ -561,6 +561,6 @@ public class ImportActivity extends Activity {
             copyTree(d, to);
             n++;
         }
-        return n + (es ? (n == 1 ? " DLC copiado" : " DLC copiados") : " DLC copied");
+        return n + (es ? (n == 1 ? " DLC copiado" : " DLC copiados") : MenuZh.text(" DLC copied"));
     }
 }
