@@ -52,7 +52,7 @@ public class UpdateReceiver extends BroadcastReceiver {
             NotificationManager nm = c.getSystemService(NotificationManager.class);
             if (nm == null || !nm.areNotificationsEnabled()) return;
             boolean es = Look.es();
-            nm.createNotificationChannel(new NotificationChannel("updates", es ? "Actualizaciones" : "Updates",
+            nm.createNotificationChannel(new NotificationChannel("updates", es ? "Actualizaciones" : MenuZh.text("Updates"),
                     NotificationManager.IMPORTANCE_DEFAULT));
             Intent open = c.getPackageManager().getLaunchIntentForPackage(c.getPackageName());
             if (open == null) return;

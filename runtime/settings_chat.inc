@@ -9,7 +9,7 @@
 int g_chat = -1;  // the chat the page shows (FRIEND: with g_chat_peer, a friend's key); -1: not picked yet (the hub's
 std::string g_chat_peer;  // while in one, else Global)
 const char *cs(const char *en, const char *es) {
-    chat::set_spanish((s.editing ? s.draft.language : config_language()) == 1);
+    chat::set_language(s.editing ? s.draft.language : config_language());
     return chat::t(en, es);
 }
 std::string chat_hosts() {  // (the relays without wss://, for the question and the help)

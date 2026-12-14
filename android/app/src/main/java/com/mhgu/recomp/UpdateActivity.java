@@ -215,19 +215,19 @@ public class UpdateActivity extends Activity {
                 title.setText(es ? "BUSCANDO ACTUALIZACIONES" : "CHECKING FOR UPDATES");
                 body.setText(es ? "Preguntando a GitHub cuál es la última versión (no se envía nada más)…"
                                 : "Asking GitHub for the latest version (nothing else is sent)…");
-                choices(new Look.Choice(es ? "Cancelar" : "Cancel", false, this::leave));
+                choices(new Look.Choice(es ? "Cancelar" : MenuZh.text("Cancel"), false, this::leave));
                 break;
             case CHECK_FAILED:
                 title.setText(es ? "NO SE PUDO BUSCAR" : "COULDN'T CHECK");
                 body.setText(es ? "No se pudo preguntar a GitHub por la última versión (" + failure + "). Revisa la conexión y prueba otra vez."
                                 : "GitHub couldn't be asked for the latest version (" + failure + "). Check the connection and try again.");
-                choices(new Look.Choice(es ? "Reintentar" : "Try again", true, this::check),
-                        new Look.Choice(es ? "Cerrar" : "Close", false, this::leave));
+                choices(new Look.Choice(es ? "Reintentar" : MenuZh.text("Try again"), true, this::check),
+                        new Look.Choice(es ? "Cerrar" : MenuZh.text("Close"), false, this::leave));
                 break;
             case UP_TO_DATE:
                 title.setText(es ? "ESTÁS AL DÍA" : "YOU'RE UP TO DATE");
                 body.setText(es ? "Tienes la última versión, la " + mine + "." : "You have the latest version, " + mine + ".");
-                choices(new Look.Choice(es ? "Cerrar" : "Close", true, this::leave));
+                choices(new Look.Choice(es ? "Cerrar" : MenuZh.text("Close"), true, this::leave));
                 break;
             case NOT_OFFICIAL:
                 title.setText(es ? "SIN ACTUALIZACIÓN DESDE LA APP" : "NO IN-APP UPDATE");
@@ -235,44 +235,44 @@ public class UpdateActivity extends Activity {
                                   + "Las versiones oficiales están solo en " + repoPage() + "."
                                 : "This copy isn't signed by khorne-hub, so it isn't the official app and doesn't update from here. "
                                   + "The official versions are only at " + repoPage() + ".");
-                choices(new Look.Choice(es ? "Cerrar" : "Close", true, this::leave));
+                choices(new Look.Choice(es ? "Cerrar" : MenuZh.text("Close"), true, this::leave));
                 break;
             case AVAILABLE:
-                title.setText(es ? "HAY UNA VERSIÓN NUEVA" : "A NEW VERSION IS OUT");
+                title.setText(es ? "HAY UNA VERSIÓN NUEVA" : MenuZh.text("A NEW VERSION IS OUT"));
                 body.setText(es ? "Versión " + release.version + " (tienes la " + mine + "). Descarga: " + mb(release.size) + ".\n\n"
                                   + "Actualizar la descarga de " + repoPage() + ", comprueba que sea la oficial y copia tu partida. "
                                   + "Después Android te pide confirmar la instalación. Tu partida, tus ajustes y el código del juego se quedan como están."
                                   + (inGame ? "\n\nInstalarla cierra el juego: guarda tu cacería antes." : "")
                                   + "\n\n" + playProtectLine()
-                                : "Version " + release.version + " (you have " + mine + "). Download: " + mb(release.size) + ".\n\n"
+                                : MenuZh.text("Version ") + release.version + " (you have " + mine + "). Download: " + mb(release.size) + ".\n\n"
                                   + "Update downloads it from " + repoPage() + ", checks that it is the official one and backs up your save. "
                                   + "Then Android asks you to confirm the install. Your save, your settings and the game code stay as they are."
                                   + (inGame ? "\n\nInstalling it closes the game: save your hunt first." : "")
                                   + "\n\n" + playProtectLine());
-                choices(new Look.Choice(es ? "Actualizar" : "Update", true, this::startDownload),
-                        new Look.Choice(es ? "Ver cambios" : "See changes", false, () -> show(State.CHANGES)),
-                        new Look.Choice(es ? "Ahora no" : "Not now", false, this::leave));
+                choices(new Look.Choice(es ? "Actualizar" : MenuZh.text("Update"), true, this::startDownload),
+                        new Look.Choice(es ? "Ver cambios" : MenuZh.text("See changes"), false, () -> show(State.CHANGES)),
+                        new Look.Choice(es ? "Ahora no" : MenuZh.text("Not now"), false, this::leave));
                 break;
             case NO_APK:
-                title.setText(es ? "HAY UNA VERSIÓN NUEVA" : "A NEW VERSION IS OUT");
+                title.setText(es ? "HAY UNA VERSIÓN NUEVA" : MenuZh.text("A NEW VERSION IS OUT"));
                 body.setText(es ? "La versión " + release.version + " ya está publicada, pero todavía no trae el APK. Prueba más tarde, "
                                   + "o mírala en " + repoPage() + "."
-                                : "Version " + release.version + " is out, but it doesn't have its APK yet. Try later, or see it at "
+                                : MenuZh.text("Version ") + release.version + " is out, but it doesn't have its APK yet. Try later, or see it at "
                                   + repoPage() + ".");
-                choices(new Look.Choice(es ? "Ver la página" : "View the page", true, this::openPage),
-                        new Look.Choice(es ? "Ahora no" : "Not now", false, this::leave));
+                choices(new Look.Choice(es ? "Ver la página" : MenuZh.text("View the page"), true, this::openPage),
+                        new Look.Choice(es ? "Ahora no" : MenuZh.text("Not now"), false, this::leave));
                 break;
             case CHANGES:
                 title.setText(es ? "CAMBIOS DE LA " + release.version : "WHAT'S NEW IN " + release.version);
-                body.setText(release.notes.isEmpty() ? (es ? "La versión no trae texto." : "The release has no text.") : release.notes);
-                choices(new Look.Choice(es ? "Volver" : "Back", true, () -> show(State.AVAILABLE)));
+                body.setText(release.notes.isEmpty() ? (es ? "La versión no trae texto." : MenuZh.text("The release has no text.")) : release.notes);
+                choices(new Look.Choice(es ? "Volver" : MenuZh.text("Back"), true, () -> show(State.AVAILABLE)));
                 break;
             case DOWNLOADING:
                 title.setText(es ? "DESCARGANDO LA " + release.version : "DOWNLOADING " + release.version);
                 body.setText(es ? "Desde " + repoPage() + ". Puedes cancelar cuando quieras: no se instala nada hasta el final."
                                 : "From " + repoPage() + ". You can cancel at any time: nothing is installed until the end.");
                 progress();
-                choices(new Look.Choice(es ? "Cancelar" : "Cancel", false, this::cancelDownload));
+                choices(new Look.Choice(es ? "Cancelar" : MenuZh.text("Cancel"), false, this::cancelDownload));
                 break;
             case VERIFYING:
                 title.setText(es ? "COMPROBANDO" : "CHECKING");
@@ -291,7 +291,7 @@ public class UpdateActivity extends Activity {
                                   + "back: the install goes on by itself. It is only "
                                   + "used to install official versions of this app.");
                 choices(new Look.Choice(es ? "Abrir ajustes" : "Open settings", true, this::openInstallSetting),
-                        new Look.Choice(es ? "Cancelar" : "Cancel", false, () -> show(State.AVAILABLE)));
+                        new Look.Choice(es ? "Cancelar" : MenuZh.text("Cancel"), false, () -> show(State.AVAILABLE)));
                 break;
             case BACKUP:
                 title.setText(es ? "COPIANDO TU PARTIDA" : "BACKING UP YOUR SAVE");
@@ -308,14 +308,14 @@ public class UpdateActivity extends Activity {
                                   + "\n\nIf no screen of Android's shows, tap Try again (nothing downloads again).");
                 // (Android's question, or Play Protect's, that never showed: the session given up and asked again, the APK
                 // already downloaded and checked; Close gives it up too, so nothing installs later by itself)
-                choices(new Look.Choice(es ? "Reintentar" : "Try again", false, () -> { dropSession(); retry(); }),
-                        new Look.Choice(es ? "Cerrar" : "Close", false, () -> { dropSession(); leave(); }));
+                choices(new Look.Choice(es ? "Reintentar" : MenuZh.text("Try again"), false, () -> { dropSession(); retry(); }),
+                        new Look.Choice(es ? "Cerrar" : MenuZh.text("Close"), false, () -> { dropSession(); leave(); }));
                 break;
             case FAILED:
                 title.setText(es ? "NO SE INSTALÓ" : "NOT INSTALLED");
                 body.setText(failure);
-                choices(new Look.Choice(es ? "Reintentar" : "Try again", true, this::retry),
-                        new Look.Choice(es ? "Cerrar" : "Close", false, this::leave));
+                choices(new Look.Choice(es ? "Reintentar" : MenuZh.text("Try again"), true, this::retry),
+                        new Look.Choice(es ? "Cerrar" : MenuZh.text("Close"), false, this::leave));
                 break;
         }
     }
@@ -547,7 +547,7 @@ public class UpdateActivity extends Activity {
                     break;
                 case PackageInstaller.STATUS_FAILURE_STORAGE:
                     a.failure = es ? "No hay espacio para instalarla" + m + ". Libera espacio y prueba otra vez."
-                                   : "There isn't room to install it" + m + ". Free some space and try again.";
+                                   : "There isn't room to install it" + m + MenuZh.text(". Free some space and try again.");
                     break;
                 case PackageInstaller.STATUS_FAILURE_BLOCKED:
                     a.failure = es ? "Android bloqueó la instalación" + m + "." : "Android blocked the install" + m + ".";

@@ -105,18 +105,18 @@ public class ExtraImportActivity extends Activity {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(pad * 2, Look.dp(this, 8), pad * 2, Look.dp(this, 6));
 
-        TextView title = Look.text(this, es ? "IMPORTAR DLC Y MISIONES DE EVENTO" : "IMPORT DLC AND EVENT QUESTS", 20, Look.GOLD, true);
+        TextView title = Look.text(this, es ? "IMPORTAR DLC Y MISIONES DE EVENTO" : MenuZh.text("IMPORT DLC AND EVENT QUESTS"), 20, Look.GOLD, true);
         title.setGravity(Gravity.CENTER);
         page.addView(title);
         TextView intro = Look.text(this, es ? "Trae las misiones de evento que ya tienes, de un emulador o de una copia de tu consola."
-                                            : "Bring the event quests you already have, from an emulator or a backup of your console.", 14, Look.CREAM, false);
+                                            : MenuZh.text("Bring the event quests you already have, from an emulator or a backup of your console."), 14, Look.CREAM, false);
         intro.setGravity(Gravity.CENTER);
         intro.setPadding(0, Look.dp(this, 2), 0, Look.dp(this, 8));
         page.addView(intro);
 
         LinearLayout columns = new LinearLayout(this);
         columns.setOrientation(LinearLayout.HORIZONTAL);
-        columns.addView(column(es ? "QUÉ CARPETA ELEGIR" : "WHICH FOLDER TO CHOOSE", es
+        columns.addView(column(es ? "QUÉ CARPETA ELEGIR" : MenuZh.text("WHICH FOLDER TO CHOOSE"), es
                 ? "Las descargas (misiones de evento y de desafío, packs de objetos, Felynes) vienen dentro de una partida: el archivo system de una que ya las tenga.\n"
                   + "• Ryujinx: clic derecho en el juego, Open User Save Directory.\n"
                   + "• yuzu y sus sucesores: clic derecho en el juego, Open Save Data Location.\n"
@@ -126,17 +126,17 @@ public class ExtraImportActivity extends Activity {
                   + "• yuzu and its successors: right-click the game, Open Save Data Location.\n"
                   + "Copy that file to the phone and choose the folder you put it in.", true),
                 new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        columns.addView(column(es ? "QUÉ VA A PASAR" : "WHAT WILL HAPPEN", es
+        columns.addView(column(es ? "QUÉ VA A PASAR" : MenuZh.text("WHAT WILL HAPPEN"), es
                 ? "• Tus cazadores quedan: solo las descargas pasan a tu partida, y solo si todavía no tiene ninguna.\n"
                   + "• Tu partida queda guardada en una copia, en MHGURecomp/save_backups.\n"
                   + "• El juego se reinicia: guarda antes lo que no quieras perder."
                 : "• Your hunters stay: only the downloads go into your save, and only if it has none yet.\n"
                   + "• Your save is kept in a copy, in MHGURecomp/save_backups.\n"
-                  + "• The game restarts: save first if you have progress to keep.", false),
+                  + MenuZh.text("• The game restarts: save first if you have progress to keep."), false),
                 new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
         page.addView(columns);
         TextView own = Look.text(this, es ? "La app no incluye ni descarga DLC ni misiones de evento: los traes tú, bajo tu responsabilidad."
-                                          : "The app includes no DLC or event quests and downloads none: you bring your own, at your own risk.",
+                                          : MenuZh.text("The app includes no DLC or event quests and downloads none: you bring your own, at your own risk."),
                 12, Look.CREAM, false);
         own.setGravity(Gravity.CENTER);
         own.setAlpha(.75f);
@@ -158,12 +158,12 @@ public class ExtraImportActivity extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setGravity(Gravity.CENTER);
         row.setPadding(0, 0, 0, Look.dp(this, 10));
-        main = Look.button(this, es ? "Elegir carpeta" : "Choose a folder", true);
+        main = Look.button(this, es ? "Elegir carpeta" : MenuZh.text("Choose a folder"), true);
         main.setOnClickListener(v -> { if (found != null) confirm(); else browse(); });
         LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, Look.dp(this, 46));
         size.setMargins(Look.dp(this, 8), 0, Look.dp(this, 8), 0);
         row.addView(main, size);
-        leave = Look.button(this, es ? "Cancelar" : "Cancel", false);
+        leave = Look.button(this, es ? "Cancelar" : MenuZh.text("Cancel"), false);
         leave.setOnClickListener(v -> finish());
         LinearLayout.LayoutParams size2 = new LinearLayout.LayoutParams(Look.dp(this, 120), Look.dp(this, 46));
         size2.setMargins(Look.dp(this, 8), 0, Look.dp(this, 8), 0);
@@ -188,14 +188,14 @@ public class ExtraImportActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 30 ? !Environment.isExternalStorageManager()
                 : checkSelfPermission(android.Manifest.permission.READ_EXTERNAL_STORAGE) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
             say(es ? "El juego no tiene permiso para leer tus carpetas: elige otra vez la carpeta del juego en Ajustes para darlo."
-                   : "The game has no permission to read your folders: choose the game folder again in Settings to give it.", true);
+                   : MenuZh.text("The game has no permission to read your folders: choose the game folder again in Settings to give it."), true);
             return;
         }
-        FolderBrowser.open(this, null, es ? "ELIGE LA CARPETA DE LA PARTIDA CON DESCARGAS" : "CHOOSE THE FOLDER OF THE SAVE WITH DOWNLOADS",
+        FolderBrowser.open(this, null, es ? "ELIGE LA CARPETA DE LA PARTIDA CON DESCARGAS" : MenuZh.text("CHOOSE THE FOLDER OF THE SAVE WITH DOWNLOADS"),
                 dir -> SaveFolder.isSave(new File(dir, "system")),
-                (dir, holds) -> holds ? (es ? "✓ Aquí hay una partida (el archivo system)." : "✓ There is a save here (the system file).")
+                (dir, holds) -> holds ? (es ? "✓ Aquí hay una partida (el archivo system)." : MenuZh.text("✓ There is a save here (the system file)."))
                                       : (es ? "Entra a la carpeta donde está el archivo system de la partida con las descargas."
-                                            : "Go into the folder with the system file of the save that has the downloads."),
+                                            : MenuZh.text("Go into the folder with the system file of the save that has the downloads.")),
                 this::check, null, false);
     }
 
@@ -230,7 +230,7 @@ public class ExtraImportActivity extends Activity {
         found = null;
         main.setEnabled(false);
         leave.setEnabled(false);
-        say(es ? "Revisando la carpeta..." : "Checking the folder...", false);
+        say(es ? "Revisando la carpeta..." : MenuZh.text("Checking the folder..."), false);
         new Thread(() -> {
             File f = find(dir, 0);
             int[] n = f != null ? downloads(f) : null;
@@ -240,15 +240,15 @@ public class ExtraImportActivity extends Activity {
                 leave.setEnabled(true);
                 if (wrong != null) {
                     say(wrong, true);
-                    main.setText(es ? "Elegir carpeta" : "Choose a folder");
+                    main.setText(es ? "Elegir carpeta" : MenuZh.text("Choose a folder"));
                     return;
                 }
                 found = f;
-                String what = n[0] < 0 ? (es ? "packs de objetos o Felynes" : "item packs or Palicos")
-                        : es ? n[0] + " misiones de evento y " + n[1] + " de desafío" : n[0] + " event quests and " + n[1] + " challenge quests";
-                say((es ? "Partida con descargas: " : "A save with downloads: ") + what
-                    + (es ? ". Al continuar pasan a tu partida y el juego se reinicia." : ". Going on brings them into your save and restarts the game."), false);
-                main.setText(es ? "Importar y reiniciar" : "Import and restart");
+                String what = n[0] < 0 ? (es ? "packs de objetos o Felynes" : MenuZh.text("item packs or Palicos"))
+                        : es ? n[0] + " misiones de evento y " + n[1] + " de desafío" : n[0] + MenuZh.text(" event quests and ") + n[1] + MenuZh.text(" challenge quests");
+                say((es ? "Partida con descargas: " : MenuZh.text("A save with downloads: ")) + what
+                    + (es ? ". Al continuar pasan a tu partida y el juego se reinicia." : MenuZh.text(". Going on brings them into your save and restarts the game.")), false);
+                main.setText(es ? "Importar y reiniciar" : MenuZh.text("Import and restart"));
                 main.requestFocus();
             });
         }).start();
@@ -259,25 +259,25 @@ public class ExtraImportActivity extends Activity {
         if (f == null)
             return dlcFiles(dir, 0)
                     ? (es ? "Ahí hay archivos de DLC (DLC.dlcp): el juego solo los toma con su menú Descargas, que necesita sus servicios en línea. Trae una partida que ya tenga las descargas."
-                          : "There are DLC files there (DLC.dlcp): the game only takes them through its Download menu, which needs its online services. Bring a save that already has the downloads.")
+                          : MenuZh.text("There are DLC files there (DLC.dlcp): the game only takes them through its Download menu, which needs its online services. Bring a save that already has the downloads."))
                     : (es ? "En esa carpeta no hay una partida de MHGU. Elige la que tiene el archivo system."
-                          : "There is no MHGU save in that folder. Choose the one with the system file.");
+                          : MenuZh.text("There is no MHGU save in that folder. Choose the one with the system file."));
         if (n == null)
             return es ? "Esa partida no se pudo leer. Cópiala a la memoria del teléfono y vuelve a intentarlo."
-                      : "That save could not be read. Copy it to the phone's storage and try again.";
+                      : MenuZh.text("That save could not be read. Copy it to the phone's storage and try again.");
         if (n[0] == 0 && n[1] == 0)
             return es ? "Esa partida no tiene descargas (misiones de evento, packs de objetos, Felynes)."
-                      : "That save has no downloads (event quests, item packs, Palicos).";
+                      : MenuZh.text("That save has no downloads (event quests, item packs, Palicos).");
         File mine = new File(SaveFolder.active(this), "system");
         if (mine.getAbsolutePath().equals(f.getAbsolutePath()))
-            return es ? "Esa es la partida que el juego usa ahora." : "That is the save the game uses now.";
+            return es ? "Esa es la partida que el juego usa ahora." : MenuZh.text("That is the save the game uses now.");
         int[] have = downloads(mine);
         if (have != null && (have[0] != 0 || have[1] != 0))
             return es ? "Tu partida ya tiene descargas propias: el juego las conserva y no toma otras."
-                      : "Your save already has downloads of its own: the game keeps them and doesn't take others.";
+                      : MenuZh.text("Your save already has downloads of its own: the game keeps them and doesn't take others.");
         if (bonusOff())
             return es ? "Primero activa Contenido extra (Juego) y guarda: sin eso el juego no las toma."
-                      : "First turn on Bonus content (Gameplay) and save: without it the game doesn't take them.";
+                      : MenuZh.text("First turn on Bonus content (Gameplay) and save: without it the game doesn't take them.");
         return null;
     }
 
@@ -307,15 +307,15 @@ public class ExtraImportActivity extends Activity {
         } catch (IOException e) {
             Log.e(TAG, "dlc import: " + e);
             say(es ? "No se pudo copiar. Copia la partida a la memoria del teléfono y vuelve a intentarlo."
-                   : "It could not be copied. Copy the save to the phone's storage and try again.", true);
+                   : MenuZh.text("It could not be copied. Copy the save to the phone's storage and try again."), true);
             found = null;
-            main.setText(es ? "Elegir carpeta" : "Choose a folder");
+            main.setText(es ? "Elegir carpeta" : MenuZh.text("Choose a folder"));
             return;
         }
         Log.i(TAG, "dlc import: the downloads of " + found + " are the bonus content now (" + donor(this) + ")");
         main.setEnabled(false);
         leave.setEnabled(false);
-        say(es ? "Reiniciando..." : "Restarting...", false);
+        say(es ? "Reiniciando..." : MenuZh.text("Restarting..."), false);
         // (the game has the save in memory: it starts again so the runtime fills it before the game reads it)
         Intent intent = new Intent(this, PhoenixActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);

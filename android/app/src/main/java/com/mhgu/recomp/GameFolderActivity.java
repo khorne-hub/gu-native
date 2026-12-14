@@ -122,8 +122,8 @@ public class GameFolderActivity extends Activity {
         } else if (chosen != null && !change) {
             status.setTextColor(ALERT);
             status.setText(hasAccess()
-                    ? (es ? "Ya no se encuentra la carpeta " + chosen + ". Elige dónde está ahora." : "The folder " + chosen + " is gone. Choose where it is now.")
-                    : (es ? "El juego perdió el permiso para leer la carpeta. Vuelve a darlo." : "The game lost its permission to read the folder. Please give it again."));
+                    ? (es ? "Ya no se encuentra la carpeta " + chosen + ". Elige dónde está ahora." : MenuZh.text("The folder ") + chosen + MenuZh.text(" is gone. Choose where it is now."))
+                    : (es ? "El juego perdió el permiso para leer la carpeta. Vuelve a darlo." : MenuZh.text("The game lost its permission to read the folder. Please give it again.")));
         }
     }
 
@@ -160,16 +160,16 @@ public class GameFolderActivity extends Activity {
         }
         String moved = AppHome.movedNotice(this);
         if (moved != null) {
-            Look.notice(this, es ? "EL JUEGO USA SU CARPETA PRIVADA" : "THE GAME USES ITS PRIVATE FOLDER",
+            Look.notice(this, es ? "EL JUEGO USA SU CARPETA PRIVADA" : MenuZh.text("THE GAME USES ITS PRIVATE FOLDER"),
                     es ? "Otra app (un administrador de archivos, por ejemplo con Shizuku) creó la carpeta del juego, " + moved
                          + ", y Android no deja que el juego escriba en ella. Así que el juego guarda sus ajustes, su registro y "
                          + "tu partida en su carpeta privada, y copió ahí lo que pudo leer. Para llevar tu partida a otro lado usa "
                          + "Ajustes, Sistema, Tu partida: Exportar partida o Carpeta de partidas."
-                       : "Another app (a file manager, for example through Shizuku) made the game's folder, " + moved + ", and "
-                         + "Android won't let the game write in it. So the game keeps its settings, its log and your save in its "
-                         + "private folder, and copied there what it could read. To take your save elsewhere, use Settings, "
-                         + "System, Your game: Export save or Save folder.",
-                    new Look.Choice(es ? "Continuar" : "Continue", true, this::proceed));
+                       : MenuZh.text("Another app (a file manager, for example through Shizuku) made the game's folder, ") + moved + MenuZh.text(", and ")
+                         + MenuZh.text("Android won't let the game write in it. So the game keeps its settings, its log and your save in its ")
+                         + MenuZh.text("private folder, and copied there what it could read. To take your save elsewhere, use Settings, ")
+                         + MenuZh.text("System, Your game: Export save or Save folder."),
+                    new Look.Choice(es ? "Continuar" : MenuZh.text("Continue"), true, this::proceed));
             return;
         }
         SaveFolderActivity.gate(this, () -> Notices.beforeGame(this, this::startGame));
@@ -212,14 +212,14 @@ public class GameFolderActivity extends Activity {
     /** The folder as it must look: folders in gold, what goes in them in cream. */
     private CharSequence tree() {
         String[] lines = {
-            es ? "Tu carpeta" : "Your folder",
+            es ? "Tu carpeta" : MenuZh.text("Your folder"),
             "├─ exefs",
             "│    main",
             "│    main.npdm",
             "│    rtld, sdk, subsdk0",
             "├─ romfs",
             "│    nativeNX",
-            es ? "│    ... 35.500 archivos" : "│    ... 35,500 files",
+            es ? "│    ... 35.500 archivos" : MenuZh.text("│    ... 35,500 files"),
             "├─ libmhgugame.so",
             "└─ libmhgugame.id",
         };
@@ -240,11 +240,11 @@ public class GameFolderActivity extends Activity {
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(pad * 2, pad, pad * 2, pad);
 
-        TextView title = text(es ? "ARCHIVOS DEL JUEGO" : "GAME FILES", 20, GOLD, true);
+        TextView title = text(es ? "ARCHIVOS DEL JUEGO" : MenuZh.text("GAME FILES"), 20, GOLD, true);
         title.setGravity(Gravity.CENTER);
         page.addView(title);
         TextView intro = text(es ? "Elige la carpeta donde tienes tu copia del juego. Se lee desde ahí: no se copia nada."
-                                 : "Choose the folder that holds your copy of the game. It is read from there: nothing is copied.",
+                                 : MenuZh.text("Choose the folder that holds your copy of the game. It is read from there: nothing is copied."),
                 14, CREAM, false);
         intro.setGravity(Gravity.CENTER);
         intro.setPadding(0, dp(4), 0, dp(10));
@@ -257,7 +257,7 @@ public class GameFolderActivity extends Activity {
         left.setOrientation(LinearLayout.VERTICAL);
         left.setBackground(plate(PANEL, 6));
         left.setPadding(pad, dp(10), pad, dp(10));
-        left.addView(text(es ? "LA CARPETA DEBE TENER ESTO" : "THE FOLDER MUST LOOK LIKE THIS", 13, GOLD, true));
+        left.addView(text(es ? "LA CARPETA DEBE TENER ESTO" : MenuZh.text("THE FOLDER MUST LOOK LIKE THIS"), 13, GOLD, true));
         TextView tree = new TextView(this);
         tree.setText(tree());
         tree.setTypeface(Typeface.MONOSPACE);
@@ -269,7 +269,7 @@ public class GameFolderActivity extends Activity {
         LinearLayout right = new LinearLayout(this);
         right.setOrientation(LinearLayout.VERTICAL);
         right.setPadding(dp(18), 0, 0, 0);
-        right.addView(text(es ? "QUÉ TIENE QUE SER CADA UNA" : "WHAT EACH ONE MUST BE", 13, GOLD, true));
+        right.addView(text(es ? "QUÉ TIENE QUE SER CADA UNA" : MenuZh.text("WHAT EACH ONE MUST BE"), 13, GOLD, true));
         TextView notes = text(es
                 ? "• exefs: el de la actualización 1.4.0.\n"
                   + "• romfs: el del juego base, con la actualización 1.4.0 ya aplicada encima.\n"
@@ -305,7 +305,7 @@ public class GameFolderActivity extends Activity {
         LinearLayout.LayoutParams size = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, dp(46));
         size.setMargins(dp(8), 0, dp(8), 0);
         row.addView(pick, size);
-        buildHere = button(es ? "Crear en este teléfono" : "Build on this phone", true);
+        buildHere = button(es ? "Crear en este teléfono" : MenuZh.text("Build on this phone"), true);
         buildHere.setOnClickListener(v -> {
             if (buildFolder != null)
                 startActivityForResult(new Intent(this, BuilderActivity.class).putExtra(BuilderActivity.EXTRA_FOLDER,
@@ -313,7 +313,7 @@ public class GameFolderActivity extends Activity {
         });
         buildHere.setVisibility(android.view.View.GONE);
         row.addView(buildHere, new LinearLayout.LayoutParams(size));
-        Button leave = button(change ? (es ? "Cancelar" : "Cancel") : (es ? "Salir" : "Exit"), false);
+        Button leave = button(change ? (es ? "Cancelar" : MenuZh.text("Cancel")) : (es ? "Salir" : MenuZh.text("Exit")), false);
         leave.setOnClickListener(v -> finish());
         LinearLayout.LayoutParams size2 = new LinearLayout.LayoutParams(dp(120), dp(46));
         size2.setMargins(dp(8), 0, dp(8), 0);
@@ -331,8 +331,8 @@ public class GameFolderActivity extends Activity {
     }
 
     private void refreshButton() {
-        if (pick != null) pick.setText(hasAccess() ? (es ? "Elegir carpeta" : "Choose folder")
-                                                   : (es ? "Dar permiso y elegir carpeta" : "Give permission and choose folder"));
+        if (pick != null) pick.setText(hasAccess() ? (es ? "Elegir carpeta" : MenuZh.text("Choose folder"))
+                                                   : (es ? "Dar permiso y elegir carpeta" : MenuZh.text("Give permission and choose folder")));
     }
 
     // ---- reading any folder: the plain file paths the game uses need this permission
@@ -350,7 +350,7 @@ public class GameFolderActivity extends Activity {
         waitingAccess = true;
         status.setTextColor(GOLD);
         status.setText(es ? "Activa el acceso a todos los archivos y vuelve. El juego solo lee esa carpeta: no cambia nada."
-                          : "Turn on access to all files and come back. The game only reads that folder: it changes nothing.");
+                          : MenuZh.text("Turn on access to all files and come back. The game only reads that folder: it changes nothing."));
         try {
             startActivity(new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:" + getPackageName())));
         } catch (ActivityNotFoundException e) {
@@ -382,10 +382,10 @@ public class GameFolderActivity extends Activity {
     }
 
     private void openPicker() {
-        FolderBrowser.open(this, null, es ? "ELIGE LA CARPETA DEL JUEGO" : "CHOOSE THE GAME'S FOLDER",
+        FolderBrowser.open(this, null, es ? "ELIGE LA CARPETA DEL JUEGO" : MenuZh.text("CHOOSE THE GAME'S FOLDER"),
                 GameFolderActivity::holdsGame,
-                (dir, game) -> game ? (es ? "✓ Aquí está el juego: exefs y romfs." : "✓ The game is here: exefs and romfs.")
-                                    : (es ? "Entra a la carpeta que tiene exefs y romfs." : "Go into the folder that holds exefs and romfs."),
+                (dir, game) -> game ? (es ? "✓ Aquí está el juego: exefs y romfs." : MenuZh.text("✓ The game is here: exefs and romfs."))
+                                    : (es ? "Entra a la carpeta que tiene exefs y romfs." : MenuZh.text("Go into the folder that holds exefs and romfs.")),
                 this::verify, this::systemPicker, false);
     }
 
@@ -395,7 +395,7 @@ public class GameFolderActivity extends Activity {
             startActivityForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), PICK);
         } catch (ActivityNotFoundException e) {
             status.setTextColor(ALERT);
-            status.setText(es ? "Este dispositivo no tiene selector de carpetas." : "This device has no folder picker.");
+            status.setText(es ? "Este dispositivo no tiene selector de carpetas." : MenuZh.text("This device has no folder picker."));
         }
     }
 
@@ -417,7 +417,7 @@ public class GameFolderActivity extends Activity {
         if (dir == null) {
             status.setTextColor(ALERT);
             status.setText(es ? "No se puede usar esa ubicación. Busca la carpeta en la memoria del teléfono o en la tarjeta SD."
-                              : "That location can't be used. Find the folder in the phone's storage or on the SD card.");
+                              : MenuZh.text("That location can't be used. Find the folder in the phone's storage or on the SD card."));
             return;
         }
         verify(dir);
@@ -427,7 +427,7 @@ public class GameFolderActivity extends Activity {
     private void verify(File picked) {
         pick.setEnabled(false);
         status.setTextColor(GOLD);
-        status.setText(es ? "Comprobando los archivos..." : "Checking the files...");
+        status.setText(es ? "Comprobando los archivos..." : MenuZh.text("Checking the files..."));
         new Thread(() -> {
             File[] ways = {picked, new File(picked, "data"), picked.getParentFile()};  // (or one level off)
             // (the game code changed folders or versions: what is kept goes with the new choice)
@@ -465,37 +465,37 @@ public class GameFolderActivity extends Activity {
         File exefs = new File(dir, "exefs"), romfs = new File(dir, "romfs"), main = new File(exefs, "main");
         if (!exefs.isDirectory() && !romfs.isDirectory())
             return es ? "En " + dir.getName() + " no están exefs ni romfs. Elige la carpeta que las contiene."
-                      : "exefs and romfs are not in " + dir.getName() + ". Choose the folder that holds them.";
-        if (!exefs.isDirectory()) return es ? "Falta la carpeta exefs, al lado de romfs." : "The exefs folder is missing, beside romfs.";
-        if (!romfs.isDirectory()) return es ? "Falta la carpeta romfs, al lado de exefs." : "The romfs folder is missing, beside exefs.";
-        if (!main.canRead()) return es ? "En exefs falta el archivo main." : "The file main is missing from exefs.";
+                      : MenuZh.text("exefs and romfs are not in ") + dir.getName() + MenuZh.text(". Choose the folder that holds them.");
+        if (!exefs.isDirectory()) return es ? "Falta la carpeta exefs, al lado de romfs." : MenuZh.text("The exefs folder is missing, beside romfs.");
+        if (!romfs.isDirectory()) return es ? "Falta la carpeta romfs, al lado de exefs." : MenuZh.text("The romfs folder is missing, beside exefs.");
+        if (!main.canRead()) return es ? "En exefs falta el archivo main." : MenuZh.text("The file main is missing from exefs.");
         byte[] head = new byte[0x48];
         try (FileInputStream in = new FileInputStream(main)) {
             if (in.read(head) != head.length) head = new byte[0x48];
         } catch (Exception e) {
-            return es ? "No se pudo leer exefs/main." : "exefs/main could not be read.";
+            return es ? "No se pudo leer exefs/main." : MenuZh.text("exefs/main could not be read.");
         }
         boolean nso = head[0] == 'N' && head[1] == 'S' && head[2] == 'O' && head[3] == '0';
         if (!nso || !Arrays.equals(Arrays.copyOfRange(head, 0x40, 0x48), BUILD_ID))
             return es ? "Este exefs no es de la versión 1.4.0. Usa el de la actualización 1.4.0."
-                      : "This exefs is not version 1.4.0. Use the one from the 1.4.0 update.";
+                      : MenuZh.text("This exefs is not version 1.4.0. Use the one from the 1.4.0 update.");
         int files = countFiles(romfs);
         if (files < MIN_FILES)
             return es ? "romfs está incompleto: tiene " + files + " archivos y deberían ser 35.531. Usa el juego base con la actualización 1.4.0 ya aplicada."
-                      : "romfs is incomplete: it has " + files + " files where there should be 35,531. Use the base game with the 1.4.0 update applied.";
+                      : MenuZh.text("romfs is incomplete: it has ") + files + MenuZh.text(" files where there should be 35,531. Use the base game with the 1.4.0 update applied.");
         boolean bundled = new File(getApplicationInfo().nativeLibraryDir, "libmhgugame.so").exists();
         File lib = new File(dir, "libmhgugame.so");
         codeProblem = true;  // (from here the game's own files are right: what follows can be made on the phone)
         if (!lib.canRead() && !bundled)
             return es ? "Falta libmhgugame.so en esa carpeta. Créalo en este teléfono (Crear en este teléfono) o en una PC con la herramienta de la guía."
-                      : "libmhgugame.so is missing from that folder. Make it on this phone (Build on this phone) or on a PC with the guide's tool.";
+                      : MenuZh.text("libmhgugame.so is missing from that folder. Make it on this phone (Build on this phone) or on a PC with the guide's tool.");
         if (!bundled && !wantedId().equals(idBeside(dir)))
             return es ? "Este libmhgugame.so es de otra versión. Créalo de nuevo en este teléfono o con la herramienta de esta versión."
-                      : "This libmhgugame.so is from another version. Make it again on this phone or with this version's tool.";
+                      : MenuZh.text("This libmhgugame.so is from another version. Make it again on this phone or with this version's tool.");
         codeProblem = false;
         if (!new File(romfs, "nativeNX/system/app_shader/AppShaderPackage.mfx").exists())
             return es ? "En romfs falta nativeNX/system/app_shader/AppShaderPackage.mfx. Usa el juego base con la actualización 1.4.0 ya aplicada."
-                      : "nativeNX/system/app_shader/AppShaderPackage.mfx is missing from romfs. Use the base game with the 1.4.0 update applied.";
+                      : MenuZh.text("nativeNX/system/app_shader/AppShaderPackage.mfx is missing from romfs. Use the base game with the 1.4.0 update applied.");
         return null;
     }
 
@@ -554,15 +554,15 @@ public class GameFolderActivity extends Activity {
                 status.setTextColor(ALERT);
                 status.setText(es ? "No se pudo guardar la carpeta elegida: Android no deja que el juego escriba en " + home()
                                     + ". Comparte el registro desde la pantalla de error o desde Ajustes."
-                                  : "The folder chosen couldn't be kept: Android won't let the game write in " + home()
-                                    + ". Share the log from the error screen or from Settings.");
+                                  : MenuZh.text("The folder chosen couldn't be kept: Android won't let the game write in ") + home()
+                                    + MenuZh.text(". Share the log from the error screen or from Settings."));
                 return;
             }
         }
         rejectedFile().delete();
         if (change) {
             status.setTextColor(GOLD);
-            status.setText(es ? "Listo: se usará la próxima vez que abras el juego." : "Done: it will be used the next time you open the game.");
+            status.setText(es ? "Listo: se usará la próxima vez que abras el juego." : MenuZh.text("Done: it will be used the next time you open the game."));
             pick.setEnabled(false);
             return;
         }

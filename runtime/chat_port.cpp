@@ -266,7 +266,7 @@ extern "C" bool chat_port_frame(void) {
     // (both chats off, as they come: no hub watched, no notice, nothing over the game - so the overlay reuses its frames
     // with the touch controls alone, hubs included, as in 0.1.9.3)
     if (!chat::active()) return chat::overlay_frame();
-    chat::set_spanish(config_language() == 1);
+    chat::set_language(config_language());
     chat::tick();
 #ifdef MHGU_DEV
     if (chat_test()) chat::test_lines();

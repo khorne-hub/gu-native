@@ -846,7 +846,7 @@ public class BuilderService extends Service {
     private void startForegroundNote() {
         NotificationManager nm = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
         if (nm != null && Build.VERSION.SDK_INT >= 26 && nm.getNotificationChannel(CHANNEL) == null) {
-            NotificationChannel ch = new NotificationChannel(CHANNEL, Look.es() ? "Crear el código del juego" : "Build the game code",
+            NotificationChannel ch = new NotificationChannel(CHANNEL, Look.es() ? "Crear el código del juego" : MenuZh.text("Build the game code"),
                     NotificationManager.IMPORTANCE_LOW);
             nm.createNotificationChannel(ch);
         }
@@ -871,20 +871,20 @@ public class BuilderService extends Service {
         Notification.Builder b = Build.VERSION.SDK_INT >= 26 ? new Notification.Builder(this, CHANNEL) : new Notification.Builder(this);
         b.setSmallIcon(R.mipmap.ic_launcher).setContentIntent(pi).setOnlyAlertOnce(true);
         if (ended) {
-            b.setContentTitle(job.status.equals("done") ? (es ? "El código del juego está listo" : "The game code is ready")
-                                                        : (es ? "No se pudo crear el código del juego" : "The game code couldn't be built"))
-             .setContentText(job.status.equals("done") ? (es ? "Toca para jugar." : "Tap to play.")
-                                                       : (es ? "Toca para ver por qué." : "Tap to see why."))
+            b.setContentTitle(job.status.equals("done") ? (es ? "El código del juego está listo" : MenuZh.text("The game code is ready"))
+                                                        : (es ? "No se pudo crear el código del juego" : MenuZh.text("The game code couldn't be built")))
+             .setContentText(job.status.equals("done") ? (es ? "Toca para jugar." : MenuZh.text("Tap to play."))
+                                                       : (es ? "Toca para ver por qué." : MenuZh.text("Tap to see why.")))
              .setAutoCancel(true);
             return b.build();
         }
         int percent = BuilderText.percent(job);
-        b.setContentTitle(es ? "Creando el código del juego" : "Building the game code")
+        b.setContentTitle(es ? "Creando el código del juego" : MenuZh.text("Building the game code"))
          .setContentText(BuilderText.status(job, es))
          .setOngoing(true)
          .setProgress(100, Math.max(0, percent), percent < 0);
         Intent stop = new Intent(this, BuilderService.class).setAction(ACTION_CANCEL);
-        b.addAction(new Notification.Action.Builder(null, es ? "Cancelar" : "Cancel", Build.VERSION.SDK_INT >= 26
+        b.addAction(new Notification.Action.Builder(null, es ? "Cancelar" : MenuZh.text("Cancel"), Build.VERSION.SDK_INT >= 26
                 ? PendingIntent.getForegroundService(this, 1, stop, PendingIntent.FLAG_IMMUTABLE)
                 : PendingIntent.getService(this, 1, stop, PendingIntent.FLAG_IMMUTABLE)).build());
         return b.build();

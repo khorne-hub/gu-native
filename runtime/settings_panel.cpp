@@ -211,7 +211,7 @@ std::atomic<int> captured_key{-1};
 const char *tr(const char *text) { return settings_text(s.editing ? s.draft.language : config_language(), text); }
 // (a row's own words in English and Spanish, kept beside the row: the 1.0 options' texts live with their rows, so each one
 // moves as a whole when the menu is arranged again)
-const char *en_es(const char *en, const char *es) { return (s.editing ? s.draft.language : config_language()) == 1 ? es : en; }
+const char *en_es(const char *en, const char *es) { return (s.editing ? s.draft.language : config_language()) == 1 ? es : tr(en); }
 std::string fmt(const char *text, ...) {
     char buffer[512];
     va_list args;
@@ -1625,7 +1625,7 @@ void key_row(std::vector<Row> &rows) {
 // ---- Crossplay with emulators (runtime/net/net.h: xroom.c, ryuldn.c): its own section of the Multiplayer page, every
 // text in English and Spanish side by side. Off, the page is as before; on, the port's own hubs (server, key, LAN) give
 // way to the emulators' room or server.
-const char *xl(const char *en, const char *es) { return (s.editing ? s.draft.language : config_language()) == 1 ? es : en; }
+const char *xl(const char *en, const char *es) { return (s.editing ? s.draft.language : config_language()) == 1 ? es : tr(en); }
 // A text row of the crossplay section (a field of the draft), with its title and help in both languages
 void crossplay_text(std::vector<Row> &rows, const char *id, const char *title, char *field, size_t size,
                     const std::string &shown, const char *key, const char *help) {
@@ -4288,7 +4288,11 @@ MENU_ENTRY("mods/cheats", 10, rows_mods_cheats_10, reset_mods_cheats_10);
 
 // ---- System
 void rows_system_10(std::vector<Row> &r) {
-    add_choice(r, "language", "Language", s.draft.language, {"English", "Español"}, [](int v) { s.draft.language = v; },
+    add_choice(r, "language", "Language", s.draft.language, {"English", "Español"
+#ifdef __ANDROID__
+                                                           , "简体中文"
+#endif
+    }, [](int v) { s.draft.language = v; },
                ini("Language"));
 }
 void reset_system_10() { s.draft.language = config_defaults().language; }
@@ -5554,7 +5558,7 @@ std::string help_text(const Row &r) {
         return r.help;
 #ifdef __ANDROID__
     for (const PhoneHelp &h : PHONE_HELP)
-        if (r.key == h.key) return s.draft.language == 1 ? h.es : h.en;
+        if (r.key == h.key) return s.draft.language == 1 ? h.es : tr(h.en);
 #endif
     static std::vector<std::pair<std::string, std::string>> cache;  // (key, help in English)
     auto at = std::find_if(cache.begin(), cache.end(), [&](const auto &e) { return e.first == r.key; });
